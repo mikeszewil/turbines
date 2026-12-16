@@ -1,0 +1,48 @@
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = 'Turbine Swim Club'
+theme = 'hugo-bootstrap-theme'
+themesdir = 'node_modules/@filipecarneiro'
+
+description = 'Turbine Swim Club information, practice groups, events, and records.'
+
+Copyright = 'A member of USA Swimming'
+
+[params]
+mainMenuLogo = 'images/turbine.svg'
+
+[params.options]
+bootStrapJs = true
+
+[[menus.main]]
+name = 'Home'
+url = '/'
+weight = 1
+
+[[menus.main]]
+identifier = 'records'
+name = 'Records'
+weight = 10
+
+[[menus.main]]
+name = 'Short Course'
+url = '/short-course-records/'
+parent = 'records'
+weight = 10
+
+[[menus.main]]
+name = 'Long Course'
+url = '/long-course-records/'
+parent = 'records'
+weight = 20
+
+[[menus.footer]]
+name = 'Adirondack Swimming'
+url = 'https://turbineswimclub.swimtopia.com/'
+weight = 10
+
+[[menus.footer]]
+name = 'Next'
+
+[markup.goldmark.renderer]
+unsafe = true
