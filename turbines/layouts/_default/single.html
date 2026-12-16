@@ -1,6 +1,11 @@
 {{ define "main" }}
+{{ $titleColor := .Params.titleColor | default "blue" | lower }}
+<header class="page-title-band page-title-band--{{ $titleColor }}">
+  <div class="page-title-inner">
+    <h1 class="page-title">{{ .Title }}</h1>
+  </div>
+</header>
 <article class="container py-4">
-  <h1 class="mb-4">{{ .Title }}</h1>
   {{ .Content }}
 </article>
 {{ end }}
