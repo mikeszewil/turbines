@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Turbine Swim Club</title>
-<meta name="claude:search" content="A simple front page for Turbine Swim Club with buttons for team registration, swim meet registration, the team store, record books, Swim Meet 101 and parent info, plus practice group descriptions and a list of upcoming events. Each button opens the matching club or store page.">
+<meta name="claude:search" content="A simple front page for Turbine Swim Club with buttons for team registration, swim meet registration, the team store, record books, Swim Meet 101 and parent info, plus the Heja app download, practice group descriptions and a list of upcoming events. Each button opens the matching club or store page.">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{min-height:100vh;display:flex;flex-direction:column;background:#0b2a4a;color:#ffffff;font-family:"Helvetica Neue",Arial,sans-serif;text-align:center}
@@ -23,6 +23,12 @@
   .split{display:flex;gap:8px;margin-top:10px}
   .split a{background:#ffffff;color:#0b2a4a;padding:10px 12px;font-size:1rem;text-decoration:none;border:3px solid transparent}
   a.tile:focus-visible,.split a:focus-visible{outline:4px solid #35b6e6;outline-offset:4px}
+  .heja{width:100%;max-width:700px;margin-top:20px;background:#14416e;border-radius:6px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+  .heja p{flex:1 1 100%}
+  .heja strong{white-space:nowrap;color:#ffc52e;user-select:all;-webkit-user-select:all}
+  .heja .copy,.heja a{flex:1 1 80px;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;border:3px solid transparent;border-radius:6px;background:#ffffff;color:#0b2a4a;font:700 .95rem "Helvetica Neue",Arial,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .heja .copy:active,.heja a:active{transform:scale(.97)}
+  @media (max-width:600px){.heja{margin-top:10px}}
   .groups{width:100%;max-width:700px;margin-top:44px}
   .groups h2{font-size:1.6rem;margin-bottom:14px}
   .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -128,6 +134,12 @@
     <a class="tile" href="https://turbineswimclub.swimtopia.com/swim-meet-101" target="_blank" rel="noopener">Swim Meet 101</a>
     <a class="tile parents" href="https://turbineswimclub.swimtopia.com/parents" target="_blank" rel="noopener">Parent Info</a>
   </nav>
+  <section class="heja">
+    <p>Get the Heja app. Team code <strong id="code">JH-963943</strong></p>
+    <button type="button" class="copy">Copy</button>
+    <a href="https://apps.apple.com/app/id1157335714" target="_blank" rel="noopener">iPhone</a>
+    <a href="https://play.google.com/store/apps/details?id=com.heja.app" target="_blank" rel="noopener">Android</a>
+  </section>
   <section class="groups">
     <h2>Practice Groups</h2>
     <div class="picks">
@@ -217,6 +229,14 @@
     if (!who.contains(e.target) && !mission.contains(e.target)) showMission(false);
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') showMission(false); });
+
+  var copy = document.querySelector('.copy');
+  copy.addEventListener('click', function(){
+    var code = document.getElementById('code').textContent;
+    function failed(){ copy.textContent = 'Press and hold the code'; }
+    if (!navigator.clipboard) return failed();
+    navigator.clipboard.writeText(code).then(function(){ copy.textContent = 'Copied'; }, failed);
+  });
 
   // hide events once their last day has passed
   var today = new Date(); today.setHours(0,0,0,0);
