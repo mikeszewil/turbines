@@ -1,15 +1,27 @@
 var rotor = document.getElementById('rotor'), turbine = document.querySelector('.turbine');
 var SLOW = 60, TOP = 720, speed = SLOW, angle = 0, last = null;
+var wave = document.getElementById('wave'), phase = 0;
+function drawWave(){
+  var path = '';
+  for (var x = 5; x <= 275; x += 3){
+    var y = 15 - 7.5 * Math.sin((x - 5) / 68 * 2 * Math.PI + phase);
+    path += (path ? ' L' : 'M') + x + ' ' + y.toFixed(1);
+  }
+  wave.setAttribute('d', path);
+}
 function spin(now){
   var dt = last === null ? 0 : Math.min((now - last) / 1000, 0.05);
   last = now;
   speed = SLOW + (speed - SLOW) * Math.exp(-dt / 4);
   angle = (angle + speed * dt) % 360;
   rotor.setAttribute('transform', 'rotate(' + angle + ')');
+  phase = (phase + speed * dt / 180 * 2 * Math.PI) % (2 * Math.PI);
+  drawWave();
   requestAnimationFrame(spin);
 }
 requestAnimationFrame(spin);
 function boost(){ speed = Math.min(speed + 180, TOP); }
+turbine.addEventListener('mousedown', function(event){ event.preventDefault(); });
 turbine.addEventListener('click', boost);
 turbine.addEventListener('keydown', function(e){
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); boost(); }
@@ -22,13 +34,32 @@ document.querySelector('.updates-link').addEventListener('click', function(e){
   document.getElementById('updates').scrollIntoView({behavior:'smooth'});
 });
 
-var copy = document.querySelector('.copy');
+var copy = document.querySelector('.copy'), hint = copy.querySelector('.hint');
 copy.addEventListener('click', function(){
   var code = document.getElementById('code').textContent;
-  function failed(){ copy.textContent = 'Press and hold the code'; }
+  function failed(){ hint.textContent = '(press and hold)'; }
   if (!navigator.clipboard) return failed();
-  navigator.clipboard.writeText(code).then(function(){ copy.textContent = 'Copied'; }, failed);
+  navigator.clipboard.writeText(code).then(function(){ hint.textContent = '(copied)'; }, failed);
 });
+
+var down = document.querySelector('.more-below');
+var poofing = null;
+function checkArrow(){
+  var hide = window.scrollY > 40 || document.documentElement.scrollHeight - window.innerHeight < 40;
+  if (hide){
+    if (down.hidden || poofing) return;
+    down.classList.add('poof');
+    poofing = setTimeout(function(){ down.hidden = true; down.classList.remove('poof'); poofing = null; }, 450);
+  } else {
+    if (poofing){ clearTimeout(poofing); poofing = null; down.classList.remove('poof'); }
+    down.hidden = false;
+  }
+}
+down.addEventListener('click', function(){ window.scrollBy({top: window.innerHeight * 0.8, behavior: 'smooth'}); });
+window.addEventListener('scroll', checkArrow, {passive:true});
+window.addEventListener('resize', checkArrow);
+window.addEventListener('load', checkArrow);
+checkArrow();
 
 var eventList = document.getElementById('event-list');
 var calendarUrl = document.querySelector('.events').dataset.calendarUrl;
@@ -192,4 +223,5 @@ fetch(calendarUrl, {cache: 'no-cache'}).then(function(response){
   showEventStatus('Events are temporarily unavailable.');
 }).finally(function(){
   eventList.setAttribute('aria-busy', 'false');
+  checkArrow();
 });

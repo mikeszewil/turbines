@@ -15,10 +15,13 @@
         <circle r="8" fill="#ffc52e"/>
       </g>
     </svg>
-    <div>
-      <h1>Turbine<br>Swim Club</h1>
+    <div class="title">
+      <h1><svg viewBox="0 0 620 220" role="img" aria-label="Turbine Swim Club">
+        <text x="310" y="91" text-anchor="middle" textLength="590" lengthAdjust="spacingAndGlyphs" font-family="Helvetica Neue, Arial, sans-serif" font-size="84" font-weight="700">TURBINE</text>
+        <text x="310" y="195" text-anchor="middle" textLength="590" lengthAdjust="spacingAndGlyphs" font-family="Helvetica Neue, Arial, sans-serif" font-size="84" font-weight="700">SWIM CLUB</text>
+      </svg></h1>
       <svg class="waves" viewBox="0 0 280 30" aria-hidden="true" fill="none" stroke="#35b6e6" stroke-width="5" stroke-linecap="round">
-        <path d="M5 15 Q 22 0 39 15 T 73 15 T 107 15 T 141 15 T 175 15 T 209 15 T 243 15 T 275 15"/>
+        <path id="wave" d="M5 15 Q 22 0 39 15 T 73 15 T 107 15 T 141 15 T 175 15 T 209 15 T 243 15 T 275 15"/>
       </svg>
     </div>
   </div>
@@ -26,23 +29,12 @@
     <a class="btn register" href="https://turbineswimclub.swimtopia.com/register" target="_blank" rel="noopener">Registration</a>
     <a class="btn meets" href="https://turbineswimclub.swimtopia.com/swim_meets" target="_blank" rel="noopener">Meets Registration</a>
   </nav>
-  <nav class="more">
-    <a class="tile" href="https://kiefer.com/collections/team-turbine_swim_club" target="_blank" rel="noopener">Team Store</a>
-    <div class="tile">
-      <span>Record Books</span>
-      <span class="split">
-        <a href="{{ "records/short_records" | relURL }}">Short Course</a>
-        <a href="{{ "records/long_records" | relURL }}" rel="noopener">Long Course</a>
-      </span>
-    </div>
-    <a class="tile" href="/swim-meet-101" rel="noopener">Swim Meet 101</a>
-    <a class="tile parents" href="/parent-info" rel="noopener">Parent Info</a>
-  </nav>
   <section class="heja">
-    <p>Get the Heja app. Team code <strong id="code">JH-963943</strong></p>
-    <button type="button" class="copy">Copy</button>
-    <a href="https://apps.apple.com/app/id1157335714" target="_blank" rel="noopener">iPhone</a>
-    <a href="https://play.google.com/store/apps/details?id=com.heja.app" target="_blank" rel="noopener">Android</a>
+    <div class="info">
+      <h2>Club Communication</h2>
+      <button type="button" class="copy"><span>Heja code</span><span><strong id="code">JH-963943</strong> <span class="hint" aria-live="polite">(tap to copy)</span></span></button>
+    </div>
+    <a class="get" href="https://heja.io/download" target="_blank" rel="noopener">Get Heja</a>
   </section>
   <section class="mission-section" aria-labelledby="mission-title">
     <h2 id="mission-title">Our Mission</h2>
@@ -77,6 +69,18 @@
       </article>
     </div>
   </section>
+  <nav class="more" aria-label="More club information">
+    <a class="tile" href="{{ "parent-info/" | relURL }}">Parent Info</a>
+    <a class="tile" href="{{ "swim-meet-101/" | relURL }}">Swim Meet 101</a>
+    <a class="tile store" href="https://kiefer.com/collections/team-turbine_swim_club" target="_blank" rel="noopener">Team Store</a>
+    <div class="tile">
+      <span>Record Books</span>
+      <span class="split">
+        <a href="{{ "records/short-course/" | relURL }}" aria-label="Short Course records">Short</a>
+        <a href="{{ "records/long-course/" | relURL }}" aria-label="Long Course records">Long</a>
+      </span>
+    </div>
+  </nav>
   <section class="events" id="updates" data-calendar-url="/calendar.ics">
     <h2>Upcoming Events</h2>
     <ul id="event-list" aria-live="polite" aria-busy="true">
@@ -84,5 +88,6 @@
     </ul>
   </section>
 </div>
+<button type="button" class="more-below" aria-label="Scroll down" hidden><svg width="30" height="22" viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l10 7 10-7"/><path d="M5 11l10 7 10-7" opacity=".55"/></svg></button>
 <script src="{{ "js/home.js" | relURL }}" defer></script>
 {{ end }}
