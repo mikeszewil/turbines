@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Turbine Swim Club</title>
+		<link>http://localhost:1313/</link>
+		<description>Recent content on Turbine Swim Club</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 15 Dec 2026 21:45:37 -0500</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>My First Post</title>
+				<link>http://localhost:1313/posts/my-first-post/</link>
+				<pubDate>Tue, 15 Dec 2026 21:45:37 -0500</pubDate>
+				<guid>http://localhost:1313/posts/my-first-post/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Parent info</title>
+				<link>http://localhost:1313/parent_info/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/parent_info/</guid>
+				<description>&lt;p&gt;Parent info&lt;/p&gt;&#xA;&lt;p&gt;Info for patents&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Records</title>
+				<link>http://localhost:1313/short_records/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>http://localhost:1313/short_records/</guid>
+				<description>&lt;h2 id=&#34;short-course-records&#34;&gt;Short Course Records&lt;/h2&gt;&#xA;&lt;p&gt;Records displayed in Short Course Yards (25yd). An asterisk marks a record set in the active season.&lt;/p&gt;&#xA;&lt;!-- raw HTML omitted --&gt;</description>
+			</item>
+	</channel>
+</rss>

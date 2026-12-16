@@ -1,0 +1,4 @@
+name = 'Turbine'
+license = 'MIT'
+description = 'A compact, accessible theme for Turbine Swim Club content pages.'
+tags = ['club', 'minimal']
