@@ -35,6 +35,14 @@
   text-transform: uppercase;
   letter-spacing: .02em;
 }
+@media (min-width: 992px) and (hover: hover) {
+  .main-header .menu-main .nav-item.dropdown:hover > .dropdown-menu,
+  .main-header .menu-main .nav-item.dropdown:focus-within > .dropdown-menu {
+    display: block;
+    margin-top: 0;
+  }
+  .main-header .menu-main .nav-item.dropdown > .nav-link { cursor: pointer; }
+}
 .main-header .navbar-toggler { border-color: rgba(255, 255, 255, .6); }
 .main-header .navbar-toggler-icon { filter: brightness(0) invert(1); }
 

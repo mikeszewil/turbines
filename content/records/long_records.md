@@ -1,12 +1,11 @@
 +++
 draft = false
-title = 'Short Course Records'
-url = '/short-course-records/'
-menu = 'main'
+title = 'Long Course Records'
+url = '/long-course-records/'
 titleColor = 'blue'
 +++
 
-## Short Course Records
+## Long Course Records
 
 Records displayed in Short Course Yards (25yd). An asterisk marks a record set in the active season.
 

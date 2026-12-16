@@ -17,11 +17,23 @@ bootStrapJs = true
 [[menus.main]]
 name = 'Home'
 url = '/'
+weight = 1
+
+[[menus.main]]
+identifier = 'records'
+name = 'Records'
 weight = 10
 
 [[menus.main]]
-name = 'Records'
-url = '/records/'
+name = 'Short Course'
+url = '/short-course-records/'
+parent = 'records'
+weight = 10
+
+[[menus.main]]
+name = 'Long Course'
+url = '/long-course-records/'
+parent = 'records'
 weight = 20
 
 [[menus.footer]]

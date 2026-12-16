@@ -1,8 +1,7 @@
 +++
 draft = false
-title = 'Records'
+title = 'Short Course Records'
 url = '/short-course-records/'
-menu = 'main'
 titleColor = 'blue'
 +++
 
