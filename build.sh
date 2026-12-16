@@ -20,6 +20,15 @@ TZ=America/New_York
 # Set the build cache directory
 HUGO_CACHEDIR="${PWD}/.cache/hugo"
 
+# Set environment if its arm or not
+if [[ "$(uname -m)" == "aarch64" || "$(uname -m)" == "arm64" ]]; then
+  ARCH_LONG=arm64
+  ARCH_SHORT=arm64
+else
+  ARCH_LONG=amd64
+  ARCH_SHORT=x64
+fi
+
 # Perform cleanup
 cleanup() {
   if [[ -n "${build_temp_dir:-}" && -d "${build_temp_dir}" ]]; then
@@ -45,33 +54,32 @@ main() {
 
   # Install Dart Sass
   echo "Installing Dart Sass ${DART_SASS_VERSION}..."
-  curl -sfL --output-dir "${build_temp_dir}" -O "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
-  tar -C "${HOME}/.local" -xf "${build_temp_dir}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+  curl -sfL --output-dir "${build_temp_dir}" -O "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-${ARCH_SHORT}.tar.gz"
+  tar -C "${HOME}/.local" -xf "${build_temp_dir}/dart-sass-${DART_SASS_VERSION}-linux-${ARCH_SHORT}.tar.gz"
   export PATH="${HOME}/.local/dart-sass:${PATH}"
 
   # Install Go
   if [[ -f "go.mod" ]]; then
     echo "Installing Go ${GO_VERSION}..."
-    curl -sfL --output-dir "${build_temp_dir}" -O "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz"
-    tar -C "${HOME}/.local" -xf "${build_temp_dir}/go${GO_VERSION}.linux-amd64.tar.gz"
+    curl -sfL --output-dir "${build_temp_dir}" -O "https://go.dev/dl/go${GO_VERSION}.linux-${ARCH_LONG}.tar.gz"
+    tar -C "${HOME}/.local" -xf "${build_temp_dir}/go${GO_VERSION}.linux-${ARCH_LONG}.tar.gz"
     export PATH="${HOME}/.local/go/bin:${PATH}"
   fi
 
   # Install Hugo
-  if ! command -v hugo >/dev/null 2>&1; then
-    echo "Installing Hugo ${HUGO_VERSION}..."
-    curl -sfL --output-dir "${build_temp_dir}" -O "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
-    mkdir -p "${HOME}/.local/hugo"
-    tar -C "${HOME}/.local/hugo" -xf "${build_temp_dir}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
-    export PATH="${HOME}/.local/hugo:${PATH}"
-  fi
+  echo "Installing Hugo ${HUGO_VERSION}..."
+  curl -sfL --output-dir "${build_temp_dir}" -O "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-${ARCH_LONG}.tar.gz"
+  mkdir -p "${HOME}/.local/hugo"
+  tar -C "${HOME}/.local/hugo" -xf "${build_temp_dir}/hugo_${HUGO_VERSION}_linux-${ARCH_LONG}.tar.gz"
+  export PATH="${HOME}/.local/hugo:${PATH}"
+
 
   # Install Node.js
   if [[ -f "package-lock.json" ]] && ! command -v node >/dev/null 2>&1 ; then
     echo "Installing Node.js ${NODE_VERSION}..."
-    curl -sfL --output-dir "${build_temp_dir}" -O "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.gz"
-    tar -C "${HOME}/.local" -xf "${build_temp_dir}/node-v${NODE_VERSION}-linux-x64.tar.gz"
-    export PATH="${HOME}/.local/node-v${NODE_VERSION}-linux-x64/bin:${PATH}"
+    curl -sfL --output-dir "${build_temp_dir}" -O "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${ARCH_SHORT}.tar.gz"
+    tar -C "${HOME}/.local" -xf "${build_temp_dir}/node-v${NODE_VERSION}-linux-${ARCH_SHORT}.tar.gz"
+    export PATH="${HOME}/.local/node-v${NODE_VERSION}-linux-${ARCH_SHORT}/bin:${PATH}"
   fi
 
   # Log tool versions
