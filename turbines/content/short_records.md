@@ -1,13 +1,15 @@
 +++
 draft = false
 title = 'Records'
+url = '/records/'
 +++
 
 ## Short Course Records
 
 Records displayed in Short Course Yards (25yd). An asterisk marks a record set in the active season.
 
-<table>
+
+<table class="table table-striped record-table raw-record-table">
 	<thead>
 			<tr>
 					<th>Event</th>
@@ -112,7 +114,7 @@ Records displayed in Short Course Yards (25yd). An asterisk marks a record set i
 	</tbody>
 </table>
 <h3 id="15-18">15-18</h3>
-<table>
+<table class="table table-striped record-table raw-record-table">
 	<thead>
 			<tr>
 					<th>Event</th>
@@ -140,7 +142,7 @@ Records displayed in Short Course Yards (25yd). An asterisk marks a record set i
 	</tbody>
 </table>
 <h3 id="13--over">13 &amp; Over</h3>
-<table>
+<table class="table table-striped record-table raw-record-table">
 	<thead>
 			<tr>
 					<th>Event</th>
@@ -168,7 +170,7 @@ Records displayed in Short Course Yards (25yd). An asterisk marks a record set i
 	</tbody>
 </table>
 <h3 id="15--over">15 &amp; Over</h3>
-<table>
+<table class="table table-striped record-table raw-record-table">
 	<thead>
 			<tr>
 					<th>Event</th>

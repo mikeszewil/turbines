@@ -1,4 +1,31 @@
 baseURL = 'https://example.org/'
 locale = 'en-us'
 title = 'Turbine Swim Club'
-theme = 'turbine'
+theme = 'hugo-bootstrap-theme'
+themesdir = 'node_modules/@filipecarneiro'
+
+description = 'Turbine Swim Club information, practice groups, events, and records.'
+
+[params]
+mainMenuLogo = 'images/turbine.svg'
+
+[params.options]
+bootStrapJs = true
+
+[[menus.main]]
+name = 'Home'
+url = '/'
+weight = 10
+
+[[menus.main]]
+name = 'Records'
+url = '/records/'
+weight = 20
+
+[[menus.footer]]
+name = 'Visit the full club website'
+url = 'https://turbineswimclub.swimtopia.com/'
+weight = 10
+
+[markup.goldmark.renderer]
+unsafe = true

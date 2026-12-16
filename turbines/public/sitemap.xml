@@ -2,16 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:1315/categories/</loc>
+    <loc>https://example.org/categories/</loc>
   </url><url>
-    <loc>http://localhost:1315/parent_info/</loc>
+    <loc>https://example.org/parent_info/</loc>
   </url><url>
-    <loc>http://localhost:1315/posts/</loc>
+    <loc>https://example.org/posts/</loc>
   </url><url>
-    <loc>http://localhost:1315/short_records/</loc>
+    <loc>https://example.org/records/</loc>
   </url><url>
-    <loc>http://localhost:1315/tags/</loc>
+    <loc>https://example.org/tags/</loc>
   </url><url>
-    <loc>http://localhost:1315/</loc>
+    <loc>https://example.org/</loc>
   </url>
 </urlset>
