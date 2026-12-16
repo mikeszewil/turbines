@@ -1,8 +1,9 @@
 +++
 draft = false
 title = 'Long Course Records'
-url = '/long-course-records/'
+url = '/records/long-course'
 titleColor = 'blue'
+type = 'page'
 +++
 
 ## Long Course Records

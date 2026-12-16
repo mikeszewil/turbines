@@ -1,8 +1,9 @@
 +++
 draft = false
 title = 'Short Course Records'
-url = '/short-course-records/'
+url = '/records/short-course'
 titleColor = 'blue'
+type = 'page'
 +++
 
 ## Short Course Records

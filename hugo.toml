@@ -26,13 +26,13 @@ weight = 10
 
 [[menus.main]]
 name = 'Short Course'
-url = '/short-course-records/'
+url = '/records/short-course/'
 parent = 'records'
 weight = 10
 
 [[menus.main]]
 name = 'Long Course'
-url = '/long-course-records/'
+url = '/records/long-course/'
 parent = 'records'
 weight = 20
 
