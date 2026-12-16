@@ -17,31 +17,10 @@ turbine.addEventListener('keydown', function(e){
 
 document.addEventListener('touchstart', function(){}, {passive:true});
 
-var picks = document.querySelectorAll('.group');
-picks.forEach(function(btn){
-  btn.addEventListener('click', function(){
-    var open = btn.getAttribute('aria-expanded') !== 'true';
-    picks.forEach(function(b){
-      var on = b === btn && open;
-      b.setAttribute('aria-expanded', on);
-      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
-    });
-  });
-});
-
 document.querySelector('.updates-link').addEventListener('click', function(e){
   e.preventDefault();
   document.getElementById('updates').scrollIntoView({behavior:'smooth'});
 });
-
-var who = document.querySelector('.who'), mission = document.getElementById('mission');
-function showMission(on){ mission.hidden = !on; who.setAttribute('aria-expanded', on); }
-who.addEventListener('click', function(){ showMission(mission.hidden); });
-mission.querySelector('.close').addEventListener('click', function(){ showMission(false); });
-document.addEventListener('click', function(e){
-  if (!who.contains(e.target) && !mission.contains(e.target)) showMission(false);
-});
-document.addEventListener('keydown', function(e){ if (e.key === 'Escape') showMission(false); });
 
 var copy = document.querySelector('.copy');
 copy.addEventListener('click', function(){
