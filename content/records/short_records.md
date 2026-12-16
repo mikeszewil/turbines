@@ -6,10 +6,7 @@ titleColor = 'blue'
 type = 'page'
 +++
 
-## Short Course Records
-
 Records displayed in Short Course Yards (25yd). An asterisk marks a record set in the active season.
-
 
 <table class="table table-striped record-table raw-record-table">
 	<thead>

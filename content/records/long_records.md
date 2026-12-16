@@ -6,8 +6,6 @@ titleColor = 'blue'
 type = 'page'
 +++
 
-## Long Course Records
-
 Records displayed in Long Course Meters (50m). An asterisk marks a record set in the active season.
 
 ### 8 & Under
