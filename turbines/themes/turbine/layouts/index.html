@@ -73,18 +73,10 @@
       <p><strong>Meets:</strong> Swimmers aim for championship cut times. All high school varsity swimmers are in this group.</p>
     </div>
   </section>
-  <section class="events" id="updates">
+  <section class="events" id="updates" data-calendar-url="{{ "calendar_events.ics" | relURL }}">
     <h2>Upcoming Events</h2>
-    <ul>
-      <li data-end="2027-01-04"><span class="when">Jan 4</span><span><strong>First Practice &amp; Parent Meeting</strong><br>Mon, 6:45 to 8:45 PM, Lowville Pool</span></li>
-      <li data-end="2027-01-23"><span class="when">Jan 23</span><span><strong>Waves Winter Blast Pentathlon</strong><br>Sat, 12:00 to 2:30 PM, Ausable Valley CSD</span></li>
-      <li data-end="2027-02-07"><span class="when">Feb 6–7</span><span><strong>AD 12&amp;Under Silver Champs</strong><br>Sat and Sun, 9:00 to 10:00 AM, Union College</span></li>
-      <li data-end="2027-02-20"><span class="when">Feb 20</span><span><strong>Potsdam Snowball - Snow Mercy (IMX)</strong><br>Sat, 9:00 AM to 12:00 PM, Maxy Hall SUNY Potsdam</span></li>
-      <li data-end="2027-02-28"><span class="when">Feb 26–28</span><span><strong>AD 12&amp;Under Gold Champs</strong><br>Fri to Sun, 9:00 AM to 12:00 PM, RPI</span></li>
-      <li data-end="2027-02-28"><span class="when">Feb 26–28</span><span><strong>AD 13 &amp; Over Silver Champs</strong><br>Fri to Sun, 9:00 AM to 12:00 PM, RPI</span></li>
-      <li data-end="2027-03-14"><span class="when">Mar 11–14</span><span><strong>AD 13&amp;Over Gold Champs</strong><br>Thu to Sun, 9:00 AM to 12:00 PM, RPI</span></li>
-      <li data-end="2027-03-15"><span class="when">Mar 15</span><span><strong>Swim-A-Thon</strong><br>Mon, 6:00 to 8:00 PM, Lowville Pool</span></li>
-      <li data-end="2027-03-18"><span class="when">Mar 18</span><span><strong>Last Practice</strong><br>Thu, 6:45 to 8:45 PM, Lowville Pool</span></li>
+    <ul id="event-list" aria-live="polite" aria-busy="true">
+      <li class="event-status">Loading events...</li>
     </ul>
   </section>
 </main>

@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>Turbine Swim Club</title>
-		<link>http://localhost:1313/</link>
+		<link>http://localhost:1315/</link>
 		<description>Recent content on Turbine Swim Club</description>
 		<generator>Hugo</generator>
 		<language>en-us</language>
@@ -10,28 +10,19 @@
 		
 		
 		
-			<lastBuildDate>Tue, 15 Dec 2026 21:45:37 -0500</lastBuildDate>
-		
-			<atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
-			<item>
-				<title>My First Post</title>
-				<link>http://localhost:1313/posts/my-first-post/</link>
-				<pubDate>Tue, 15 Dec 2026 21:45:37 -0500</pubDate>
-				<guid>http://localhost:1313/posts/my-first-post/</guid>
-				<description></description>
-			</item>
+			<atom:link href="http://localhost:1315/index.xml" rel="self" type="application/rss+xml" />
 			<item>
 				<title>Parent info</title>
-				<link>http://localhost:1313/parent_info/</link>
+				<link>http://localhost:1315/parent_info/</link>
 				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-				<guid>http://localhost:1313/parent_info/</guid>
-				<description>&lt;p&gt;Parent info&lt;/p&gt;&#xA;&lt;p&gt;Info for patents&lt;/p&gt;</description>
+				<guid>http://localhost:1315/parent_info/</guid>
+				<description>&lt;p&gt;Parent Education The USA Swimming Safe Sport program offers FREE parent education for our membership. The course is online and takes about 15-20 minutes to complete. We have had overwhelmingly positive reviews from those who have taken it but there are many more parents out there who should have this important information. We are all responsible for making sure our children are safe in swimming!&lt;/p&gt;&#xA;&lt;p&gt;LSC - AD and club code - TBS are all you need to participate in this training.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Records</title>
-				<link>http://localhost:1313/short_records/</link>
+				<link>http://localhost:1315/short_records/</link>
 				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-				<guid>http://localhost:1313/short_records/</guid>
+				<guid>http://localhost:1315/short_records/</guid>
 				<description>&lt;h2 id=&#34;short-course-records&#34;&gt;Short Course Records&lt;/h2&gt;&#xA;&lt;p&gt;Records displayed in Short Course Yards (25yd). An asterisk marks a record set in the active season.&lt;/p&gt;&#xA;&lt;!-- raw HTML omitted --&gt;</description>
 			</item>
 	</channel>
