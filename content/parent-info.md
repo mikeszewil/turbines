@@ -7,7 +7,36 @@ titleColor = 'green'
 
 ## Winter 2026
 
-Practice Schedule
+### Season Dates
+January 4th - March 18th
+
+### Practice Schedule
+<table class="table table-striped record-table raw-record-table">
+	<thead>
+			<tr>
+					<th>Monday @ LACS</th>
+                    <th>Tuesday @ LACS</th>
+                    <th>Thursday @ LACS</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>GREEN<br />6:45-7:45PM</td>
+					<td></td>
+                    <td>GREEN<br />6:45-7:45PM</td>
+            </tr>
+			<tr>
+					<td>BLUE<br />6:45-8:00PM</td>
+					<td>BLUE<br />6:45-8:00PM</td>
+                    <td>BLUE<br />6:45-8:00PM</td>
+            </tr>
+			<tr>
+					<td>RED<br />6:45-8:45PM</td>
+					<td>RED<br />6:45-8:45PM</td>
+                    <td>RED<br />6:45-8:45PM</td>
+            </tr>
+    </tbody>
+</table>
 
 ## Parent Education
 
