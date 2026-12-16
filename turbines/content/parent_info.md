@@ -1,6 +1,7 @@
 +++
 draft = false
 title = 'Parent info'
+menu = 'main'
 +++
 
 Parent Education The USA Swimming Safe Sport program offers FREE parent education for our membership. The course is online and takes about 15-20 minutes to complete. We have had overwhelmingly positive reviews from those who have taken it but there are many more parents out there who should have this important information. We are all responsible for making sure our children are safe in swimming!
