@@ -9,10 +9,10 @@
 set -euo pipefail
 
 # Define tool versions
-DART_SASS_VERSION=1.102.0
-GO_VERSION=1.26.5
-HUGO_VERSION=0.165.0
-NODE_VERSION=24.19.0
+DART_SASS_VERSION=1.109.0
+GO_VERSION=1.27.5
+HUGO_VERSION=0.172.2
+NODE_VERSION=26.15.0
 
 # Set the build time zone
 TZ=America/New_York
