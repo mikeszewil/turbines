@@ -58,7 +58,7 @@ body.page #content > .container {
   width: 100%;
   max-width: 1040px;
   margin: 0 auto;
-  padding: 68px 32px 88px !important;
+  padding: 28px 32px 88px !important;
 }
 body.page #content > .container h1,
 body.page #content > .container h2,
@@ -319,7 +319,7 @@ body.home .tag:focus-visible { outline: 3px solid #35b6e6; outline-offset: 2px; 
   .group-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  body.page #content > .container { padding: 48px 20px 64px !important; }
+  body.page #content > .container { padding: 18px 20px 64px !important; }
   .page-title-inner { padding: 18px 20px; }
   .page-title { font-size: 2rem; }
   body.home #content { justify-content: flex-start; padding: 42px 14px 28px; }
