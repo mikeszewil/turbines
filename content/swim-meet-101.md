@@ -14,7 +14,9 @@ Within the posting will be the races swam in each meet. Note that meets may have
 Indicate your child's interest by registering. Your child's coach will then select which races your child will race in.
 
 ## How it works
-Arrive before the positive check in time.
+Arrive before the positive check in time, usually over an hour before the meet is to begin. Warmups for each team will take place before the meet begins.
+
+Once the meet starts the races will be run in the order published, sometimes with many heats. The order of events, along with lane assignments, will be available before the race. Most meets also publish the results live via an app, making it easy to follow along from the stands.
 
 ## Swim Bag Packing List
 Here's a list of items your swimmer's bag should contain for the meet. Be sure to label everything with your swimmer's name - bags, suits, goggles, towels, etc. look alike!
