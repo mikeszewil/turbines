@@ -180,10 +180,14 @@ body.home h3,
 body.home h4,
 body.home h5,
 body.home h6 {
-  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-family: "BakbakOne", sans-serif;
   font-weight: 500;
+  font-size: 2.0rem;
   text-transform: uppercase;
   letter-spacing: .02em;
+}
+body.home .info h2 {
+  font-size: 1.5rem;
 }
 body.home #content {
   display: flex;
