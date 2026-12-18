@@ -11,32 +11,38 @@ titleColor = 'green'
 January 4th - March 18th
 
 ### Practice Schedule
-<table class="table table-striped record-table raw-record-table">
-	<thead>
+<table class="table text-center practice-schedule">
+	<thead class="thead-dark">
 			<tr>
+					<th></th>
 					<th>Monday @ LACS</th>
                     <th>Tuesday @ LACS</th>
                     <th>Thursday @ LACS</th>
 			</tr>
 	</thead>
 	<tbody>
-			<tr>
-					<td>GREEN<br />6:45-7:45PM</td>
+			<tr class="greens">
+					<td class="group-label">GREEN</td>
+					<td>6:45-7:45PM</td>
 					<td></td>
-                    <td>GREEN<br />6:45-7:45PM</td>
+                    <td>6:45-7:45PM</td>
             </tr>
-			<tr>
-					<td>BLUE<br />6:45-8:00PM</td>
-					<td>BLUE<br />6:45-8:00PM</td>
-                    <td>BLUE<br />6:45-8:00PM</td>
+			<tr class="blues">
+					<td class="group-label">BLUE</td>
+					<td>6:45-8:00PM</td>
+					<td>6:45-8:00PM</td>
+                    <td>6:45-8:00PM</td>
             </tr>
-			<tr>
-					<td>RED<br />6:45-8:45PM</td>
-					<td>RED<br />6:45-8:45PM</td>
-                    <td>RED<br />6:45-8:45PM</td>
+			<tr class="reds">
+					<td class="group-label">RED</td>
+					<td>6:45-8:45PM</td>
+					<td>6:45-8:45PM</td>
+                    <td>6:45-8:45PM</td>
             </tr>
     </tbody>
 </table>
+
+All practices take place at the Lowville Academy pool.
 
 ## Parent Education
 

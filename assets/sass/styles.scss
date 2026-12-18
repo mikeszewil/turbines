@@ -23,6 +23,12 @@
   --bs-navbar-brand-color: #ffffff;
   --bs-navbar-brand-hover-color: #ffffff;
 }
+.main-header .navbar > .container {
+  width: 100%;
+  max-width: 1104px;
+  padding-right: 32px;
+  padding-left: 32px;
+}
 
 .main-header .navbar-brand,
 .main-header .navbar-nav .nav-link { color: #ffffff; }
@@ -47,6 +53,9 @@
   height: auto;
   max-height: 36px;
   object-fit: contain;
+}
+@media (min-width: 992px) and (max-width: 1000px) {
+  .main-header .navbar-brand img { width: 240px; }
 }
 .main-header .navbar-brand {
   display: inline-flex;
@@ -424,6 +433,10 @@ body.home .tag:focus-visible { outline: 3px solid #35b6e6; outline-offset: 2px; 
   .group-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
+  .main-header .navbar > .container {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
   body.page #content > .container { padding: 18px 20px 64px !important; }
   .page-title-inner { padding: 18px 20px; }
   .page-title { font-size: 2rem; }
@@ -448,4 +461,51 @@ body.home .tag:focus-visible { outline: 3px solid #35b6e6; outline-offset: 2px; 
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6 {
   text-transform: uppercase;
+}
+
+/* PRACTICE SCHEDULE */
+.practice-schedule {
+  font-family: 'BakbakOne';
+  text-shadow: 0px 1px 2px #000000;
+}
+
+.practice-schedule .group-label {
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+
+.practice-schedule thead {
+  --bs-table-bg: #000000;
+  --bs-table-color: #ffffff;
+  text-transform: uppercase;
+}
+
+.practice-schedule > tbody > tr.greens {
+  --bs-table-color: #ffffff;
+  background-image: linear-gradient(90deg, #0e7400 0%, #14a601 65%, #0f7d00 100%);
+
+}
+
+.practice-schedule > tbody > tr.greens > * {
+  --bs-table-bg: transparent;
+}
+
+.practice-schedule > tbody > tr.blues {
+  --bs-table-color: #ffffff;
+  background-image: linear-gradient(90deg, #00027e 0%, #0508b8 65%, #000292 100%);
+
+}
+
+.practice-schedule > tbody > tr.blues > * {
+  --bs-table-bg: transparent;
+}
+
+.practice-schedule > tbody > tr.reds {
+  --bs-table-color: #ffffff;
+  background-image: linear-gradient(90deg, #7e0000 0%, #b80505 65%, #920000 100%);
+
+}
+
+.practice-schedule > tbody > tr.reds > * {
+  --bs-table-bg: transparent;
 }
