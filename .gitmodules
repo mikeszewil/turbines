@@ -1,0 +1,3 @@
+[submodule "turbines/themes/ananke"]
+	path = turbines/themes/ananke
+	url = https://github.com/gohugo-ananke/ananke
