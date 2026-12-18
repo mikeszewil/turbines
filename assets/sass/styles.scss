@@ -257,7 +257,7 @@ body.home #content {
   font-weight: 700;
   text-decoration: none;
 }
-.register { background: #ffc52e; color: #0b2a4a; }
+.register { background: #00cf2d; color: #0b2a4a; }
 .meets { background: #ffffff; color: #0b2a4a; }
 .home-stage a.btn:focus-visible { outline: 4px solid #35b6e6; outline-offset: 4px; }
 .tile {
@@ -312,7 +312,7 @@ body.home #content {
   -webkit-tap-highlight-color: transparent;
 }
 .copy span { white-space: nowrap; }
-.copy strong { color: #ffc52e; user-select: text; -webkit-user-select: text; }
+.copy strong { color: #00cf2d; user-select: text; -webkit-user-select: text; }
 .hint { font-size: .8rem; }
 .get {
   display: flex;
@@ -323,7 +323,7 @@ body.home #content {
   min-height: 48px;
   border: 3px solid transparent;
   border-radius: 6px;
-  background: #ffc52e;
+  background: #00cf2d;
   color: #0b2a4a;
   font-weight: 700;
   text-decoration: none;
@@ -347,14 +347,14 @@ body.home #content {
 .events ul { padding: 0; list-style: none; }
 .events li { display: flex; gap: 16px; align-items: center; margin-bottom: 10px; padding: 14px 16px; background: #14416e; line-height: 1.5; }
 .events li[hidden] { display: none; }
-.events .when { flex: 0 0 88px; color: #ffc52e; font-weight: 700; }
+.events .when { flex: 0 0 88px; color: #00cf2d; font-weight: 700; }
 .events .event-status { justify-content: center; }
 .mission-section {
   width: 100%;
   max-width: 700px;
   margin-top: 32px;
   padding: 20px 24px;
-  border-top: 5px solid #ffc52e;
+  border-top: 5px solid #00cf2d;
   background: #14416e;
   color: #ffffff;
   text-align: center;
@@ -371,7 +371,7 @@ body.home .social { position: absolute; top: 10px; left: 10px; display: flex; al
 body.home .social::after { position: absolute; inset: -8px -4px; content: ""; }
 body.home .social.ig { left: 46px; }
 body.home .social:focus-visible { outline: 3px solid #35b6e6; outline-offset: 2px; }
-body.home .tag { position: absolute; top: 10px; right: 10px; padding: 5px 9px; border-radius: 4px; background: #ffc52e; color: #0b2a4a; font-size: .75rem; font-weight: 700; text-decoration: none; }
+body.home .tag { position: absolute; top: 10px; right: 10px; padding: 5px 9px; border-radius: 4px; background: #00cf2d; color: #0b2a4a; font-size: .75rem; font-weight: 700; text-decoration: none; }
 body.home .tag::after { position: absolute; inset: -10px; content: ""; }
 body.home .tag:focus-visible { outline: 3px solid #35b6e6; outline-offset: 2px; }
 .more-below {
