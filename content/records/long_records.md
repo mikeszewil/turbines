@@ -4,6 +4,7 @@ title = 'Long Course Records'
 url = '/records/long-course'
 titleColor = 'blue'
 type = 'page'
+recordGenderTabs = true
 +++
 
 Records displayed in Long Course Meters (50m). An asterisk marks a record set in the active season.

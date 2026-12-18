@@ -6,6 +6,13 @@
   </div>
 </header>
 <article class="container py-4">
-  {{ .Content }}
+  {{ if .Params.recordGenderTabs }}
+  <div class="record-gender-content">
+    {{ .Content }}
+  </div>
+  <script src="{{ "js/record-gender-tabs.js" | relURL }}" defer></script>
+  {{ else }}
+    {{ .Content }}
+  {{ end }}
 </article>
 {{ end }}

@@ -4,6 +4,7 @@ title = 'Short Course Records'
 url = '/records/short-course'
 titleColor = 'blue'
 type = 'page'
+recordGenderTabs = true
 +++
 
 Records displayed in Short Course Yards (25yd). An asterisk marks a record set in the active season.

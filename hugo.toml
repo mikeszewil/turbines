@@ -9,7 +9,7 @@ description = 'Turbine Swim Club information, practice groups, events, and recor
 Copyright = 'Turbine Swim Club'
 
 [params]
-mainMenuLogo = 'images/turbine.svg'
+mainMenuLogo = 'images/turbine-swim-club-wordmark.svg'
 
 [params.options]
 bootStrapJs = true
