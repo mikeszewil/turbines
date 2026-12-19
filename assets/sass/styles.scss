@@ -489,7 +489,6 @@ body.home .tag:focus-visible { outline: 3px solid #35b6e6; outline-offset: 2px; 
   .group-details th { padding: 12px; }
   .group-details th { display: flex; min-height: 48px; align-items: center; justify-content: center; }
   .group-details td { display: flex; flex: 1; align-items: center; padding: 6px 12px 12px; text-align: left; }
-  .group-details tr:last-child td { padding-bottom: 0; }
   .events { margin-top: 28px; }
   .events li { gap: 10px; padding: 12px; }
   .events .when { flex-basis: 80px; }
