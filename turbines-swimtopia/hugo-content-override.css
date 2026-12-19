@@ -54,6 +54,15 @@ html, body {
   padding-right: 32px;
   padding-left: 32px;
 }
+#wrapper .st-system-menu {
+  right: max(88px, calc(50% - 432px));
+  background: #081f37;
+}
+#wrapper .st-system-menu .st-dropdown ul.st-menu { background: #081f37; }
+#wrapper .st-system-menu .st-dropdown ul.st-menu li { color: #d7e3ed; }
+#wrapper .st-system-menu .st-dropdown ul.st-menu li a { color: #fff; }
+#wrapper .st-system-menu .st-dropdown ul.st-menu li a:hover,
+#wrapper .st-system-menu .st-dropdown ul.st-menu li a:focus-visible { background: #14416e; color: #fff; }
 #wrapper #navigation #main_navigation { top: 0; right: auto; left: 50%; width: 100%; transform: translateX(-50%); }
 #wrapper #navigation #main_navigation > li > a,
 #wrapper #navigation #main_navigation > li.active > a,
@@ -97,6 +106,44 @@ html, body {
 #wrapper #content a:not(.tabs.subnav a) { color: #075b99; }
 #wrapper #content a:not(.tabs.subnav a):hover { color: #003e6c; }
 #wrapper #content .tabs.subnav { color: initial; }
+
+#wrapper #container .snippet_collection .snippet { background: transparent; }
+#wrapper #container .snippet_collection .snippet .snippet_top h2 {
+  color: #0b2a4a;
+  font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+#wrapper #container #personal_content { background: transparent; color: #17334b; }
+#wrapper #container #personal_content .section { background: #fbfaf7; }
+#wrapper #container #personal_content .personal-area > .section:not(.half-width) { padding: 10px; }
+#wrapper #container #personal_content .personal-area > .section:not(.half-width) > .section-header { margin: -10px -10px 0; }
+#wrapper #container #personal_content .personal-area .section .section-header { background: #f9faf8; }
+#wrapper #container #personal_content .personal-area .section .section-header h2,
+#wrapper #container #personal_content .personal-area > .section:not(.half-width) > h2 {
+  color: #0b2a4a;
+  font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+#wrapper #container #personal_content #swim_results table.stylized thead th {
+  padding: 6px;
+  border: 1px solid #fff;
+  background-color: #e6eeee;
+  color: #000;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+}
+#wrapper #container #personal_content #swim_results table.stylized tbody td { padding: 6px; text-align: left; vertical-align: top; }
+#wrapper #container #personal_content #swim_results table.stylized tbody > tr:nth-of-type(odd) > td { background-color: #efefeb; }
+#wrapper #container #personal_content #swim_results table.stylized tbody > tr:nth-of-type(even) > td { background-color: #fbfaf7; }
+
 #wrapper #content .confirmation {
   box-sizing: border-box;
   max-width: 100%;
@@ -167,21 +214,36 @@ html, body {
 #wrapper #footer { box-sizing: border-box; padding: 24px 32px; border: 0; background: #081f37; color: #fff; }
 #wrapper #footer a { color: #fff; }
 
-@media (max-width: 991px) {
+@media (max-width: 1023px) {
+  #wrapper > div#header { box-sizing: border-box; width: 100%; margin: 0; padding: 18px 20px; }
+  #wrapper > div.sm-menu { background: #0b2a4a; }
+  #wrapper > a#mobile-nav-trigger, #wrapper > a#mobile-admin-trigger { color: #fff; }
+  #wrapper .sm-menu ul#sm-admin-menu { background: #0b2a4a; }
+  #wrapper .sm-menu ul#sm-admin-menu li.admin-menu-container > span.admin-menu-header,
+  #wrapper .sm-menu ul#sm-admin-menu li.admin-menu-container li.admin-menu-group { background: #081f37; color: #fff; }
+  #wrapper .sm-menu ul#sm-admin-menu li.admin-menu-container a:hover,
+  #wrapper .sm-menu ul#sm-admin-menu li.admin-menu-container a:focus { background: #5cd65c; color: #081f37; }
+}
+
+@media (max-width: 1023px) {
   #wrapper #mobile-nav-trigger, #wrapper #mobile-admin-trigger { color: #fff; }
   #wrapper .sm-menu { background: #0b2a4a; }
   #wrapper #sm-navigation a, #wrapper #sm-admin-menu a { color: #fff; }
-  #wrapper .sm-menu #sm-navigation ul#sm-main_navigation > li.active { background: #14416e; }
-  #wrapper .sm-menu #sm-navigation ul#sm-main_navigation > li > a,
-  #wrapper .sm-menu #sm-navigation ul#sm-main_navigation > li.active > a,
-  #wrapper .sm-menu #sm-navigation ul#sm-main_navigation > li > ul.sub-pages > li > a,
-  #wrapper .sm-menu #sm-navigation ul#sm-main_navigation > li.active > ul.sub-pages > li > a,
-  #wrapper .sm-menu #sm-navigation ul#sm-main_navigation > li > a:hover,
-  #wrapper .sm-menu #sm-navigation ul#sm-main_navigation > li > a:focus { color: #fff; }
-  #wrapper .sm-menu #sm-navigation ul#sm-main_navigation > li > a:hover,
-  #wrapper .sm-menu #sm-navigation ul#sm-main_navigation > li.active > a:hover,
-  #wrapper .sm-menu #sm-navigation ul#sm-main_navigation > li > ul.sub-pages > li > a:hover,
-  #wrapper .sm-menu #sm-navigation ul#sm-main_navigation > li.active > ul.sub-pages > li > a:hover { background: #1e527b; color: #fff; }
+  #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li.active { background: transparent; }
+  #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li > a,
+  #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li > ul.sub-pages > li > a,
+  #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li.active > ul.sub-pages > li > a { color: #fff; }
+  #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li.active > a,
+  #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li > ul.sub-pages > li.active > a,
+  #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li > a:hover,
+  #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li > a:focus,
+  #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li > ul.sub-pages > li > a:hover,
+  #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li > ul.sub-pages > li > a:focus,
+  #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li.active > ul.sub-pages > li > a:hover,
+  #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li.active > ul.sub-pages > li > a:focus { background: #5cd65c; color: #081f37; }
+  #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li.active > a.indicator::before,
+  #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li > a.indicator:hover::before,
+  #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li > a.indicator:focus::before { color: #081f37; }
   #wrapper #header { padding: 18px 20px; }
 }
 
