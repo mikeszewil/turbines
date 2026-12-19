@@ -37,34 +37,40 @@
     <h2 id="mission-title">Our Mission</h2>
     <p>Turbine Swim Club exists to provide interested athletes with the opportunity to maintain and improve their competitive swimming skills and introduce young swimmers to the sport of competitive swimming.</p>
   </section>
-  <section class="groups">
-    <h2>Practice Groups</h2>
-    <div class="group-grid">
-      <article class="group-card group-card-green">
-        <h3 class="group-name">Green</h3>
-        <div class="about">
-          <p><strong>To join:</strong> Swim two 25-yard lengths using two strokes, such as freestyle and backstroke.</p>
-          <p><strong>Working on:</strong> Freestyle, backstroke, meet rules and water safety, with a first look at breaststroke, butterfly, starts and turns.</p>
-          <p><strong>Meets:</strong> Invitationals when the coach says the swimmer is ready, and at least one club meet a season.</p>
-        </div>
-      </article>
-      <article class="group-card group-card-blue">
-        <h3 class="group-name">Blue</h3>
-        <div class="about">
-          <p><strong>To join:</strong> Be able to practice and race in three strokes.</p>
-          <p><strong>Working on:</strong> All four strokes, starts, turns, IM, the 200 free and the 100 of each stroke.</p>
-          <p><strong>Meets:</strong> Any meet the coach thinks the swimmer is ready for, plus club meets.</p>
-        </div>
-      </article>
-      <article class="group-card group-card-red">
-        <h3 class="group-name">Red</h3>
-        <div class="about">
-          <p><strong>To join:</strong> Be able to practice and race all four strokes and every event for their age.</p>
-          <p><strong>Working on:</strong> Strong strokes, starts and turns, and basic race strategy.</p>
-          <p><strong>Meets:</strong> Swimmers aim for championship cut times. All high school varsity swimmers are in this group.</p>
-        </div>
-      </article>
+  <section class="groups" data-active-group="green" aria-labelledby="practice-groups-title">
+    <h2 id="practice-groups-title">Practice Groups</h2>
+    <div class="nav nav-tabs group-tabs" role="tablist" aria-label="Practice groups">
+      <button class="nav-link active" id="group-tab-green" type="button" role="tab" aria-selected="true" aria-controls="group-panel-green" data-group-tab="green">Green</button>
+      <button class="nav-link" id="group-tab-blue" type="button" role="tab" aria-selected="false" aria-controls="group-panel-blue" data-group-tab="blue" tabindex="-1">Blue</button>
+      <button class="nav-link" id="group-tab-red" type="button" role="tab" aria-selected="false" aria-controls="group-panel-red" data-group-tab="red" tabindex="-1">Red</button>
     </div>
+    <article class="group-panel" id="group-panel-green" role="tabpanel" aria-labelledby="group-tab-green" tabindex="0">
+      <table class="group-details">
+        <tbody>
+          <tr><th scope="row">To join</th><td>Swim two 25-yard lengths using two strokes, such as freestyle and backstroke.</td></tr>
+          <tr><th scope="row">Working on</th><td>Freestyle, backstroke, meet rules and water safety, with a first look at breaststroke, butterfly, starts and turns.</td></tr>
+          <tr><th scope="row">Meets</th><td>Invitationals when the coach says the swimmer is ready, and at least one club meet a season.</td></tr>
+        </tbody>
+      </table>
+    </article>
+    <article class="group-panel" id="group-panel-blue" role="tabpanel" aria-labelledby="group-tab-blue" tabindex="0" hidden>
+      <table class="group-details">
+        <tbody>
+          <tr><th scope="row">To join</th><td>Be able to practice and race in three strokes.</td></tr>
+          <tr><th scope="row">Working on</th><td>All four strokes, starts, turns, IM, the 200 free and the 100 of each stroke.</td></tr>
+          <tr><th scope="row">Meets</th><td>Any meet the coach thinks the swimmer is ready for, plus club meets.</td></tr>
+        </tbody>
+      </table>
+    </article>
+    <article class="group-panel" id="group-panel-red" role="tabpanel" aria-labelledby="group-tab-red" tabindex="0" hidden>
+      <table class="group-details">
+        <tbody>
+          <tr><th scope="row">To join</th><td>Be able to practice and race all four strokes and every event for their age.</td></tr>
+          <tr><th scope="row">Working on</th><td>Strong strokes, starts and turns, and basic race strategy.</td></tr>
+          <tr><th scope="row">Meets</th><td>Swimmers aim for championship cut times. All high school varsity swimmers are in this group.</td></tr>
+        </tbody>
+      </table>
+    </article>
   </section>
   <nav class="more" aria-label="More club information">
     <a class="tile" href="{{ "parent-info/" | relURL }}">Parent Info</a>

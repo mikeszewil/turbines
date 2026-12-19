@@ -61,6 +61,75 @@ window.addEventListener('resize', checkArrow);
 window.addEventListener('load', checkArrow);
 checkArrow();
 
+var groupTablist = document.querySelector('.group-tabs');
+if (groupTablist){
+  var groupTabs = Array.prototype.slice.call(groupTablist.querySelectorAll('[role="tab"]'));
+  var groupPanels = groupTabs.map(function(tab){
+    return document.getElementById(tab.getAttribute('aria-controls'));
+  });
+  function equalizeGroupRows(){
+    var wasHidden = groupPanels.map(function(panel){ return panel.hidden; });
+    groupPanels.forEach(function(panel){
+      panel.hidden = false;
+      Array.prototype.forEach.call(panel.querySelectorAll('.group-details tr'), function(row){
+        row.style.height = '';
+        row.style.minHeight = '';
+      });
+    });
+
+    var rowCount = Math.max.apply(null, groupPanels.map(function(panel){
+      return panel.querySelectorAll('.group-details tr').length;
+    }));
+    var rowHeights = [];
+    for (var rowIndex = 0; rowIndex < rowCount; rowIndex++){
+      rowHeights[rowIndex] = Math.max.apply(null, groupPanels.map(function(panel){
+        var row = panel.querySelectorAll('.group-details tr')[rowIndex];
+        return row ? row.getBoundingClientRect().height : 0;
+      }));
+    }
+
+    var isStacked = window.matchMedia('(max-width: 600px)').matches;
+    groupPanels.forEach(function(panel, panelIndex){
+      Array.prototype.forEach.call(panel.querySelectorAll('.group-details tr'), function(row, rowIndex){
+        var property = isStacked ? 'minHeight' : 'height';
+        row.style[property] = rowHeights[rowIndex] + 'px';
+      });
+      panel.hidden = wasHidden[panelIndex];
+    });
+  }
+
+  function selectGroup(tab){
+    groupTabs.forEach(function(item){
+      var selected = item === tab;
+      item.classList.toggle('active', selected);
+      item.setAttribute('aria-selected', String(selected));
+      item.tabIndex = selected ? 0 : -1;
+      document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+    });
+    groupTablist.closest('.groups').dataset.activeGroup = tab.dataset.groupTab;
+  }
+  groupTablist.addEventListener('click', function(event){
+    var tab = event.target.closest('[role="tab"]');
+    if (tab) selectGroup(tab);
+  });
+  groupTablist.addEventListener('keydown', function(event){
+    var current = event.target.closest('[role="tab"]');
+    if (!current) return;
+    var index = groupTabs.indexOf(current);
+    if (event.key === 'ArrowRight') index = (index + 1) % groupTabs.length;
+    else if (event.key === 'ArrowLeft') index = (index - 1 + groupTabs.length) % groupTabs.length;
+    else if (event.key === 'Home') index = 0;
+    else if (event.key === 'End') index = groupTabs.length - 1;
+    else return;
+    event.preventDefault();
+    groupTabs[index].focus();
+    selectGroup(groupTabs[index]);
+  });
+  equalizeGroupRows();
+  window.addEventListener('resize', equalizeGroupRows);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalizeGroupRows);
+}
+
 var eventList = document.getElementById('event-list');
 var calendarUrl = document.querySelector('.events').dataset.calendarUrl;
 
