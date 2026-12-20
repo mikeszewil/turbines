@@ -23,14 +23,48 @@ html, body {
 #wrapper #header {
   box-sizing: border-box;
   width: 100%;
-  min-height: 0;
+  height: unset;
   margin: 0;
   padding: 18px max(20px, calc((100% - 976px) / 2));
   background: #0b2a4a;
 }
 
 #wrapper #header .hgroup { margin: 0; padding: 0; }
+
+#wrapper #header .hgroup .logo {
+  display: block;
+  height: 50px;
+  float: unset;
+  margin-right: auto;
+}
+
+#wrapper #header .hgroup .logo img {
+  height: 100%;
+  object-fit: contain;
+  min-height: 30px;
+  max-height: 50px;
+}
+
+@media screen and (max-width: 1023px) {
+    #wrapper #header .hgroup {
+        display: flex;
+        justify-content: center; /* horizontal */
+    }
+    #wrapper #header .hgroup .logo {
+        display: block !important;
+        margin: 0 50px 0 50px;
+        min-height: 30px;
+    }
+    #wrapper #header .hgroup .logo img {
+      width: 100%;
+    }
+    #wrapper #header .hgroup h2 {
+      display: none;
+    }
+}
+
 #wrapper #header h1 {
+  display: none;
   margin: 0;
   color: #fff;
   font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
@@ -39,13 +73,18 @@ html, body {
   text-transform: uppercase;
   text-shadow: none;
 }
+#wrapper #header .hgroup h1 {
+  padding-top: 0 !important;
+}
 #wrapper #header h2:empty { display: none; }
 
 #wrapper #navigation, #wrapper .st-system-menu {
-  background: #0b2a4a;
+  /*background: #0b2a4a; */
+  background-image: linear-gradient(90deg, rgb(32, 123, 32) 0%, #3c3 100%);
   border: 0;
   border-radius: 0;
   box-shadow: none;
+  text-shadow: 0 1px 2px #000000;
 }
 #wrapper #main_navigation, #wrapper .st-system-menu {
   box-sizing: border-box;
@@ -74,17 +113,22 @@ html, body {
 #wrapper #navigation #main_navigation > li.active { background: transparent; }
 #wrapper #navigation #main_navigation > li.active > a { background: transparent; color: #fff; }
 #wrapper #main_navigation > li:not(.active) > a:hover { background: transparent; color: #fff; }
-#wrapper #navigation #main_navigation > li > ul { background: #fff; }
+#wrapper #navigation #main_navigation > li > ul { 
+  font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
+  text-transform: uppercase;
+  color: #fff;
+ }
+ 
 #wrapper #navigation #main_navigation > li > ul > li > a,
-#wrapper #navigation #main_navigation > li > ul > li > a:hover { background: transparent; color: #17334b; }
-
+ #wrapper #navigation #main_navigation > li > ul > li > a:hover { background: transparent; color: #17334b; }
+ 
 #wrapper #container, #wrapper #container.full_width {
   box-sizing: border-box;
   width: 100%;
   max-width: 1040px;
   margin: 0 auto;
   padding: 28px 32px 88px;
-  background: #f7f5ef;
+  background: #f7f5ef !important;
 }
 #wrapper #content { box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: 0; color: #17334b; }
 #wrapper #secondary_navigation { display: none; }
@@ -215,8 +259,8 @@ html, body {
 #wrapper #footer a { color: #fff; }
 
 @media (max-width: 1023px) {
-  #wrapper > div#header { box-sizing: border-box; width: 100%; margin: 0; padding: 18px 20px; }
-  #wrapper > div.sm-menu { background: #0b2a4a; }
+  #wrapper > div#header { box-sizing: border-box; width: 100%; margin: 0; padding: 15px 20px; }
+  #wrapper > div.sm-menu { background: #0b2a4a; height: unset; }
   #wrapper > a#mobile-nav-trigger, #wrapper > a#mobile-admin-trigger { color: #fff; }
   #wrapper .sm-menu ul#sm-admin-menu { background: #0b2a4a; }
   #wrapper .sm-menu ul#sm-admin-menu li.admin-menu-container > span.admin-menu-header,
@@ -253,4 +297,21 @@ html, body {
   #wrapper #content fieldset { grid-template-columns: 12px minmax(0, 1fr) 12px; padding: 12px 0; }
   #wrapper #content fieldset::after { top: -12px; }
   #wrapper #content iframe { width: 100%; }
+}
+
+#wrapper #container #sidebar h2, #wrapper #container #sidebar h3, #wrapper #container #sidebar h4, #wrapper #container #sidebar h5
+ {
+    color: #000;
+    font-family: "Turbine Bakbak", sans-serif;
+    text-transform: uppercase;
+}
+
+#wrapper #container .snippet.narrow {
+    background-color: #fff;
+    color: #000;
+}
+
+#wrapper #container .snippet.narrow .wrapper .snippet_top {
+    background-color: #3c3;
+    color: #000;
 }
