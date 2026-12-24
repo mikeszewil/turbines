@@ -24,8 +24,8 @@ Replace the site's custom CSS with the complete contents of
 hugo-content-override.css, which includes the homepage-only styles. Do not add
 the old homepage CSS again.
 
-The JAVASCRIPT block below includes the site-wide browser theme color and
-header-logo fitting script, plus the homepage script. To install or update it,
+The JAVASCRIPT block below includes the site-wide browser theme color,
+header-logo fitting, and meet-title formatting, plus the homepage script. To install or update it,
 replace the entire script containing "var LOGO =" through its closing
 </script> with the complete JAVASCRIPT block below, including its script tags.
 Do not replace other scripts or paste this block inside another script. If the
@@ -336,6 +336,31 @@ tap-to-copy are unavailable.
   else start();
   window.addEventListener('load', schedule);
   window.addEventListener('resize', schedule);
+})();
+
+(function () {
+  function formatMeetTitle() {
+    var title = document.querySelector('#wrapper #container #content > a[href$="/swim_meets"] + h1.heading');
+    if (!title || title.children.length) return;
+
+    var month = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
+    var day = '\\d{1,2}(?:st|nd|rd|th)?';
+    var date = month + '\\.?\\s+' + day + '(?:,\\s*\\d{4})?' +
+      '(?:\\s*[-\\u2013\\u2014]\\s*(?:' + month + '\\.?\\s+)?' + day + '(?:,\\s*\\d{4})?)?';
+    var match = title.textContent.replace(/\s+/g, ' ').trim().match(
+      new RegExp('^(.+?)\\s+[-\\u2013\\u2014]\\s+(' + date + ')$', 'i')
+    );
+    if (!match) return;
+
+    var subtitle = document.createElement('span');
+    subtitle.className = 'th-event-date';
+    subtitle.textContent = match[2];
+    title.textContent = match[1] + ' ';
+    title.appendChild(subtitle);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', formatMeetTitle);
+  else formatMeetTitle();
 })();
 
 (function () {
