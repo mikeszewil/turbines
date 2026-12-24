@@ -514,3 +514,314 @@ html, body {
     background-color: #3c3;
     color: #000;
 }
+
+#wrapper #container:has(.turbine-home) #content {
+  float: none;
+  width: 100%;
+  max-width: none;
+}
+
+/* Homepage-only additions; keep existing SwimTopia theme CSS above this. */
+#wrapper #container:has(.turbine-home) {
+  display: flow-root;
+  max-width: none;
+  padding: 0 20px 60px;
+  background: #0b2a4a !important;
+}
+#wrapper #container:has(.turbine-home) .snippet_collection .snippet {
+  float: none;
+  width: 100%;
+  margin-bottom: 0;
+}
+#wrapper #container:has(.turbine-home) .snippet_collection .snippet > .contextual_editing_wrapper > .clearit {
+  height: 0;
+}
+#wrapper #container:has(.turbine-home) .snippet_collection .faux_padding {
+  padding: 0;
+}
+#wrapper #container:has(.turbine-home) #content .html_snippet:not(.announcement_snippet):not(:has(.turbine-home)) .faux_padding {
+  box-sizing: border-box;
+  max-width: 700px;
+  margin: 32px auto 0;
+  padding: 20px 24px;
+  border-top: 5px solid #00cf2d;
+  border-radius: 6px;
+  background: #14416e;
+  color: #fff;
+  text-align: center;
+}
+#wrapper #container:has(.turbine-home) #content .html_snippet:nth-child(4n + 2 of .html_snippet:not(.announcement_snippet):not(:has(.turbine-home))) .faux_padding {
+  border-top-color: #35d87c;
+  background: #174536;
+}
+#wrapper #container:has(.turbine-home) #content .html_snippet:nth-child(4n + 3 of .html_snippet:not(.announcement_snippet):not(:has(.turbine-home))) .faux_padding {
+  border-top-color: #f27b86;
+  background: #512834;
+}
+#wrapper #container:has(.turbine-home) #content .html_snippet:nth-child(4n of .html_snippet:not(.announcement_snippet):not(:has(.turbine-home))) .faux_padding {
+  border-top-color: #35b6e6;
+  background: #164453;
+}
+#wrapper #container:has(.turbine-home) #content .html_snippet:not(.announcement_snippet):not(:has(.turbine-home)) .snippet_top h2 {
+  float: none;
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 1.8rem;
+  text-align: center;
+}
+#wrapper #container:has(.turbine-home) #content .html_snippet:not(.announcement_snippet):not(:has(.turbine-home)) .snippet_main {
+  color: #fff;
+  font: 16px/1.65 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+#wrapper #container:has(.turbine-home) #content .html_snippet:not(.announcement_snippet):not(:has(.turbine-home)) .snippet_main :is(h1, h2, h3, h4, h5, h6) {
+  color: #fff;
+}
+#wrapper #container:has(.turbine-home) #content .html_snippet:not(.announcement_snippet):not(:has(.turbine-home)) .snippet_main p {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+#wrapper #container:has(.turbine-home) #content .html_snippet:not(.announcement_snippet):not(:has(.turbine-home)) .snippet_main p:last-child {
+  margin-bottom: 0;
+}
+#wrapper #container:has(.turbine-home) #content .html_snippet:not(.announcement_snippet):not(:has(.turbine-home)) .snippet_main a {
+  color: #fff;
+  text-decoration: underline;
+}
+#wrapper #container:has(.turbine-home) #content .image_upload_snippet .faux_padding {
+  max-width: 700px;
+  margin: 0 auto 32px;
+}
+#wrapper #container:has(.turbine-home) #content .image_upload_snippet .snippet_main img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+#wrapper #container:has(.turbine-home) #content .html_snippet:has(.turbine-home) .snippet_top > h2 {
+  float: none;
+  margin: 44px auto 14px;
+  color: #fff;
+  font-size: 1.8rem;
+  text-align: center;
+}
+#wrapper #container:has(.turbine-home) #content .html_snippet .snippet_top:has(+ .snippet_main .th-mission > h2:not(:empty)) > h2 {
+  display: none;
+}
+#wrapper #container:has(.turbine-home) #content .html_snippet:has(.snippet_top > h2) .th-groups:not(:has(> h2:not(:empty))),
+#wrapper #container:has(.turbine-home) #content .html_snippet:has(.snippet_top > h2) .th-schedule:not(:has(> h2:not(:empty))) {
+  margin-top: 0;
+}
+#wrapper #container:has(.turbine-home) #content .announcement_snippet.snippet .faux_padding {
+  box-sizing: border-box;
+  max-width: 700px;
+  margin: 0 auto 20px;
+  padding: 20px 24px;
+  border-radius: 6px;
+  background: #781820;
+  color: #fff;
+  text-align: center;
+}
+#wrapper #container:has(.turbine-home) #content .announcement_snippet.snippet .snippet_top h2 {
+  float: none;
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 1.6rem;
+}
+#wrapper #container:has(.turbine-home) #content .announcement_snippet.snippet .snippet_main p {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+#wrapper #container:has(.turbine-home) #content .announcement_snippet.snippet .snippet_main p:last-child {
+  margin-bottom: 0;
+}
+#wrapper #container:has(.turbine-home) #content .registration_alert_snippet.wide .faux_padding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+#wrapper #container:has(.turbine-home) #content .registration_alert_snippet.wide .snippet_top,
+#wrapper #container:has(.turbine-home) #content .registration_alert_snippet.wide .snippet_main {
+  flex: 1 1 280px;
+  min-width: min(100%, 280px);
+  margin: 0;
+  padding: 0;
+}
+#wrapper #container:has(.turbine-home) #content .registration_alert_snippet.wide .snippet_top h2 {
+  float: none;
+  margin: 0;
+  color: #fff;
+  font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+}
+#wrapper #container:has(.turbine-home) #content .registration_alert_snippet.wide .snippet_main a.button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 120px;
+  margin: 0;
+  padding: 20px;
+  border: 4px solid transparent;
+  border-radius: 6px;
+  background: #00cf2d;
+  color: #0b2a4a;
+  font: 700 1.6rem/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-align: center;
+  text-decoration: none;
+}
+#wrapper #container:has(.turbine-home) #content .registration_alert_snippet.wide .snippet_main a.button:hover {
+  border-color: #35b6e6;
+  color: #0b2a4a;
+}
+#wrapper #container:has(.turbine-home) #content .registration_alert_snippet.wide .snippet_main a.button:focus-visible {
+  outline: 3px solid #35b6e6;
+  outline-offset: 3px;
+}
+@media (min-width: 601px) {
+  #wrapper #container:has(.turbine-home) #content .registration_alert_snippet.wide .snippet_main a.button {
+    min-height: 48px;
+    padding: 6px 20px;
+    line-height: 1.2;
+  }
+}
+@media (max-width: 1023px) {
+  #wrapper #container:has(.turbine-home):has(.snippet_collection .registration_alert_snippet.wide) #content > .mobile-registration-alert { display: none; }
+  #wrapper #container:has(.turbine-home) #content .snippet_collection .registration_alert_snippet.wide { display: block; }
+}
+#wrapper #container:has(.turbine-home) #content .turbine-home {
+  max-width: 700px;
+  margin: 0 auto;
+  color: #fff;
+  font: 16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-align: center;
+}
+#wrapper #container:has(.turbine-home) #content .turbine-home, #wrapper #container:has(.turbine-home) #content .turbine-home * { box-sizing: border-box; }
+#wrapper #container:has(.turbine-home) #content .turbine-home h1, #wrapper #container:has(.turbine-home) #content .turbine-home h2 {
+  margin: 0;
+  color: #fff;
+  font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+#wrapper #container:has(.turbine-home) #content .turbine-home h2 { font-size: 1.6rem; }
+#wrapper #container:has(.turbine-home) #content .turbine-home a { text-decoration: none; }
+#wrapper #container:has(.turbine-home) #content .turbine-home a:focus-visible,
+#wrapper #container:has(.turbine-home) #content .turbine-home button:focus-visible,
+#wrapper #container:has(.turbine-home) #content .turbine-home input:focus-visible + label {
+  outline: 3px solid #35b6e6;
+  outline-offset: 3px;
+}
+#wrapper #container:has(.turbine-home) #content .th-top { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; }
+#wrapper #container:has(.turbine-home) #content .th-social { display: flex; gap: 12px; }
+#wrapper #container:has(.turbine-home) #content .th-social a { display: block; width: 28px; height: 28px; color: #fff; }
+#wrapper #container:has(.turbine-home) #content .th-social svg { display: block; width: 100%; height: 100%; }
+#wrapper #container:has(.turbine-home) #content .th-updates { padding: 6px 10px; border-radius: 4px; background: #00cf2d; color: #0b2a4a; font-size: .8rem; font-weight: 700; }
+#wrapper #container:has(.turbine-home) #content .th-brand { display: grid; grid-template-columns: 26fr 70fr; align-items: center; gap: 4%; max-width: 600px; margin: 32px auto 36px; }
+#wrapper #container:has(.turbine-home) #content .th-turbine { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+#wrapper #container:has(.turbine-home) #content .th-turbine svg { display: block; width: 100%; height: auto; }
+#wrapper #container:has(.turbine-home) #content .th-rotor { animation: th-spin 6s linear infinite; }
+#wrapper #container:has(.turbine-home) #content .th-scripted .th-rotor { animation: none; }
+@keyframes th-spin { to { transform: rotate(360deg); } }
+#wrapper #container:has(.turbine-home) #content .th-title { min-width: 0; }
+#wrapper #container:has(.turbine-home) #content .th-title h1 { line-height: 0; }
+#wrapper #container:has(.turbine-home) #content .th-title h1 svg { display: block; width: 100%; height: auto; fill: #fff; }
+#wrapper #container:has(.turbine-home) #content .th-wave { display: block; width: 100%; margin-top: 6%; }
+#wrapper #container:has(.turbine-home) #content .th-more a:hover { border-color: #35b6e6; }
+#wrapper #container:has(.turbine-home) #content .th-heja { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 20px; padding: 10px 12px; border-radius: 6px; background: #14416e; text-align: left; }
+#wrapper #container:has(.turbine-home) #content .th-heja > div { flex: 1 1 190px; min-width: min(100%, 190px); }
+#wrapper #container:has(.turbine-home) #content .th-heja h2 { font-size: 1.5rem; }
+#wrapper #container:has(.turbine-home) #content .th-copy { min-height: 44px; padding: 0; border: 0; background: none; color: #fff; font: inherit; text-align: left; cursor: pointer; }
+#wrapper #container:has(.turbine-home) #content .th-copy strong { color: #00cf2d; user-select: text; }
+#wrapper #container:has(.turbine-home) #content .th-copy-hint { font-size: .8rem; }
+#wrapper #container:has(.turbine-home) #content .th-heja > p { flex: none; margin: 0; }
+#wrapper #container:has(.turbine-home) #content .th-heja > a,
+#wrapper #container:has(.turbine-home) #content .th-heja > p > a { display: flex; flex: none; align-items: center; justify-content: center; width: 100px; min-height: 48px; padding: 0; border: 3px solid transparent; border-radius: 6px; background: #00cf2d; color: #0b2a4a; font-size: 1rem; font-weight: 700; line-height: 1.5; }
+#wrapper #container:has(.turbine-home) #content .th-heja > a:hover,
+#wrapper #container:has(.turbine-home) #content .th-heja > p > a:hover { color: #0b2a4a; }
+#wrapper #container:has(.turbine-home) #content .th-mission { margin-top: 32px; padding: 20px 24px; border-top: 5px solid #00cf2d; border-radius: 6px; background: #14416e; }
+#wrapper #container:has(.turbine-home) #content .th-mission h2 { margin-bottom: 10px; font-size: 1.8rem; }
+#wrapper #container:has(.turbine-home) #content .th-mission p { margin: 0; color: #fff; font-size: 1rem; line-height: 1.65; }
+#wrapper #container:has(.turbine-home) #content .th-groups { margin-top: 44px; }
+#wrapper #container:has(.turbine-home) #content .th-groups h2 { margin-bottom: 14px; font-size: 1.8rem; }
+#wrapper #container:has(.turbine-home) #content .th-group-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#wrapper #container:has(.turbine-home) #content .th-group-picker input { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; opacity: 0; }
+#wrapper #container:has(.turbine-home) #content .th-group-picker label { display: flex; align-items: center; justify-content: center; min-height: 48px; border-bottom: 4px solid #020916; color: rgba(255,255,255,.7); font-family: "Turbine Bakbak", sans-serif; font-size: 1.45rem; text-transform: uppercase; cursor: pointer; }
+#wrapper #container:has(.turbine-home) #content .th-group-picker input:checked + label { color: #fff; }
+#wrapper #container:has(.turbine-home) #content label[for="th-green"] { background: linear-gradient(90deg, #0c6300, #118e01 65%, #0c6a00); }
+#wrapper #container:has(.turbine-home) #content label[for="th-blue"] { background: linear-gradient(90deg, #00026b, #04069c 65%, #00027d); }
+#wrapper #container:has(.turbine-home) #content label[for="th-red"] { background: linear-gradient(90deg, #6b0000, #9d0404 65%, #7d0000); }
+#wrapper #container:has(.turbine-home) #content .th-panel { display: none; grid-column: 1 / -1; overflow: hidden; border-top: 4px solid #020916; border-radius: 0 0 6px 6px; text-align: left; }
+#wrapper #container:has(.turbine-home) #content #th-green:checked ~ .th-green-panel,
+#wrapper #container:has(.turbine-home) #content #th-blue:checked ~ .th-blue-panel,
+#wrapper #container:has(.turbine-home) #content #th-red:checked ~ .th-red-panel { display: block; }
+#wrapper #container:has(.turbine-home) #content .th-green-panel { background: #102f27; --th-label-bg: #0b241e; }
+#wrapper #container:has(.turbine-home) #content .th-blue-panel { background: #102f50; --th-label-bg: #081f37; }
+#wrapper #container:has(.turbine-home) #content .th-red-panel { background: #3a2229; --th-label-bg: #2c171d; }
+#wrapper #container:has(.turbine-home) #content .th-panel table { width: 100%; margin: 0; border-collapse: collapse; color: #fff; }
+#wrapper #container:has(.turbine-home) #content .th-panel th, #wrapper #container:has(.turbine-home) #content .th-panel td { padding: 12px 20px; border: 0; border-top: 1px solid rgba(255,255,255,.16); color: #fff; text-align: left; vertical-align: middle; }
+#wrapper #container:has(.turbine-home) #content .th-panel tr:first-child > * { border-top: 0; }
+#wrapper #container:has(.turbine-home) #content .th-panel th { width: 150px; padding: 12px; background: var(--th-label-bg); font-family: "Turbine Bakbak", sans-serif; font-size: 1.25rem; font-weight: 400; text-align: center; text-transform: uppercase; }
+#wrapper #container:has(.turbine-home) #content .th-panel td { background: transparent; }
+#wrapper #container:has(.turbine-home) #content .th-schedule { margin-top: 44px; }
+#wrapper #container:has(.turbine-home) #content .th-schedule h2 { margin-bottom: 10px; font-size: 1.8rem; }
+#wrapper #container:has(.turbine-home) #content .th-schedule p { margin: 0 0 14px; color: #fff; font-size: 1rem; line-height: 1.5; }
+#wrapper #container:has(.turbine-home) #content .th-schedule > p:last-child { margin-bottom: 0; }
+#wrapper #container:has(.turbine-home) #content .th-schedule table { width: 100%; margin: 0 0 14px; border-collapse: collapse; table-layout: fixed; color: #fff; }
+#wrapper #container:has(.turbine-home) #content .th-schedule th,
+#wrapper #container:has(.turbine-home) #content .th-schedule td { padding: 12px 4px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: #fff; text-align: center; vertical-align: middle; }
+#wrapper #container:has(.turbine-home) #content .th-schedule th,
+#wrapper #container:has(.turbine-home) #content .th-schedule td { font-family: "Turbine Bakbak", sans-serif; font-weight: 400; text-transform: uppercase; }
+#wrapper #container:has(.turbine-home) #content .th-schedule thead { background: #081f37; }
+#wrapper #container:has(.turbine-home) #content .th-schedule-green { background: linear-gradient(90deg, #0e7400, #14a601 65%, #0f7d00); }
+#wrapper #container:has(.turbine-home) #content .th-schedule-blue { background: linear-gradient(90deg, #00027e, #0508b8 65%, #000292); }
+#wrapper #container:has(.turbine-home) #content .th-schedule-red { background: linear-gradient(90deg, #7e0000, #b80505 65%, #920000); }
+#wrapper #container:has(.turbine-home) #content .th-schedule .th-day-short { display: none; }
+#wrapper #container:has(.turbine-home) #content .th-schedule-source { color: #fff; text-decoration: underline; }
+#wrapper #container:has(.turbine-home) #content .th-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 44px; }
+#wrapper #container:has(.turbine-home) #content .th-more > a, #wrapper #container:has(.turbine-home) #content .th-more > div { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 96px; padding: 14px; border: 3px solid transparent; border-radius: 6px; background: #14416e; color: #fff; font-size: 1.25rem; font-weight: 700; }
+#wrapper #container:has(.turbine-home) #content .th-split { display: flex; justify-content: center; gap: 8px; width: 100%; margin-top: 6px; }
+#wrapper #container:has(.turbine-home) #content .th-split a { flex: 1; max-width: 120px; padding: 10px 12px; border: 3px solid transparent; background: #fff; color: #0b2a4a; font-size: 1rem; }
+#wrapper #container:has(.turbine-home) #content .th-events-anchor { height: 0; margin-top: 44px; }
+#wrapper #container:has(.turbine-home) .upcoming_event_snippet { max-width: 700px; margin: 0 auto; }
+#wrapper #container:has(.turbine-home) .upcoming_event_snippet .snippet_top h2 { float: none; color: #fff; font-size: 1.8rem; text-align: center; }
+#wrapper #container:has(.turbine-home) .upcoming_event_snippet .snippet_top .link { float: none; margin: 4px 0 0; text-align: center; }
+#wrapper #container:has(.turbine-home) .upcoming_event_snippet .snippet_top .link a { color: #fff; }
+@media (max-width: 600px) {
+  #wrapper #container:has(.turbine-home) { padding: 0 14px 40px; }
+  #wrapper #container:has(.turbine-home) #content .th-brand { margin-bottom: 18px; }
+  #wrapper #container:has(.turbine-home) #content .html_snippet:not(.announcement_snippet):not(:has(.turbine-home)) .faux_padding { margin-top: 24px; padding: 18px 16px; }
+  #wrapper #container:has(.turbine-home) #content .image_upload_snippet .faux_padding { margin-bottom: 24px; }
+  #wrapper #container:has(.turbine-home) #content .announcement_snippet.snippet .faux_padding { margin-bottom: 10px; padding: 18px 16px; }
+  #wrapper #container:has(.turbine-home) #content .registration_alert_snippet.wide .faux_padding { gap: 10px; }
+  #wrapper #container:has(.turbine-home) #content .registration_alert_snippet.wide .snippet_main a.button { min-height: 72px; font-size: 1.4rem; }
+  #wrapper #container:has(.turbine-home) #content .html_snippet:has(.turbine-home) .snippet_top > h2 { margin-top: 28px; }
+  #wrapper #container:has(.turbine-home) #content .th-heja { margin-top: 10px; }
+  #wrapper #container:has(.turbine-home) #content .th-mission { margin-top: 24px; padding: 18px 16px; }
+  #wrapper #container:has(.turbine-home) #content .th-groups, #wrapper #container:has(.turbine-home) #content .th-schedule, #wrapper #container:has(.turbine-home) #content .th-more { margin-top: 28px; }
+  #wrapper #container:has(.turbine-home) #content .th-panel table, #wrapper #container:has(.turbine-home) #content .th-panel tbody, #wrapper #container:has(.turbine-home) #content .th-panel tr, #wrapper #container:has(.turbine-home) #content .th-panel th, #wrapper #container:has(.turbine-home) #content .th-panel td { display: block; width: 100%; }
+  #wrapper #container:has(.turbine-home) #content .th-panel td { padding: 10px 12px 14px; }
+  #wrapper #container:has(.turbine-home) #content .th-schedule th,
+  #wrapper #container:has(.turbine-home) #content .th-schedule td { padding: 10px 2px; font-size: .75rem; }
+  #wrapper #container:has(.turbine-home) #content .th-schedule td span { display: block; }
+  #wrapper #container:has(.turbine-home) #content .th-schedule .th-day-full { display: none; }
+  #wrapper #container:has(.turbine-home) #content .th-schedule .th-day-short { display: inline; text-decoration: none; }
+  #wrapper #container:has(.turbine-home) #content .th-more { gap: 10px; }
+  #wrapper #container:has(.turbine-home) #content .th-more > a, #wrapper #container:has(.turbine-home) #content .th-more > div { min-height: 64px; padding: 10px; font-size: 1.1rem; }
+  #wrapper #container:has(.turbine-home) #content .th-events-anchor { margin-top: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #wrapper #container:has(.turbine-home) #content .th-rotor { animation: none; }
+}
