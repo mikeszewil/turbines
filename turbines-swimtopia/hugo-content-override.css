@@ -409,9 +409,41 @@ html, body {
 #wrapper #footer a { color: #fff; }
 
 @media (max-width: 1023px) {
-  #wrapper > div#header { box-sizing: border-box; width: 100%; margin: 0; padding: 15px 20px; }
+  #wrapper { --mobile-header-height: 70px; }
+  #wrapper > div#header { box-sizing: border-box; display: flex; align-items: center; width: 100%; height: var(--mobile-header-height); margin: 0; padding: 15px 20px; }
+  #wrapper > div#header .hgroup { width: 100%; }
   #wrapper > div.sm-menu { background: #0b2a4a; height: unset; }
+  #wrapper > a#mobile-nav-trigger, #wrapper > a#mobile-admin-trigger, #wrapper #mobile-admin-login { top: calc(var(--mobile-header-height) / 2); transform: translateY(-50%); }
   #wrapper > a#mobile-nav-trigger, #wrapper > a#mobile-admin-trigger { color: #fff; }
+  #wrapper:has(> .sm-menu #mobile-admin-login) > #mobile-admin-trigger { display: none; }
+  #wrapper #mobile-admin-login {
+    right: 8px;
+    width: auto;
+    padding: 10px 4px 10px 14px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #fff;
+    font-family: "Arial Narrow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    font-stretch: condensed;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-align: right;
+    text-decoration: none;
+  }
+  #wrapper #mobile-admin-login::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(transparent, rgba(255, 255, 255, .8), transparent);
+    transform: translateY(-50%);
+  }
+  #wrapper #mobile-admin-login:hover { text-decoration: underline; }
+  #wrapper #mobile-admin-login:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   #wrapper .sm-menu ul#sm-admin-menu { background: #0b2a4a; }
   #wrapper .sm-menu ul#sm-admin-menu li.admin-menu-container > span.admin-menu-header,
   #wrapper .sm-menu ul#sm-admin-menu li.admin-menu-container li.admin-menu-group { background: #081f37; color: #fff; }
