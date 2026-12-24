@@ -12,22 +12,30 @@ It appears only when registration is active.
 Additional ordinary Text Area snippets are styled as cards with rotating theme
 colors. Image snippets are centered and sized to the homepage content width.
 
-The navigation-hiding experiment is limited to the current New Homepage's
-snippet collection (899510). If that page is recreated, update the CSS ID.
+The scroll-revealed header is limited to the current New Homepage's snippet
+collection (899510). If that page is recreated, update the CSS and JavaScript
+IDs. If scripts are blocked, the header stays hidden but desktop navigation
+remains available.
 
 The Practice Schedule is a static copy from the Parent Info page. It does not
 update automatically; edit its season, dates and times when the source changes.
 
 Replace the site's custom CSS with the complete contents of
 hugo-content-override.css, which includes the homepage-only styles. Do not add
-the old homepage CSS again. The styles apply only when the page contains a
-turbine-home block.
+the old homepage CSS again.
 
-Put the JAVASCRIPT block in the site's shared custom HTML/head/footer area,
-including its script tags, only once. It waits for the page to load and does
-nothing on pages without a turbine-home block. If SwimTopia blocks scripts,
-links and the group selector still work; the code can be selected manually,
-and the wave animation and tap-to-copy are unavailable.
+The JAVASCRIPT block below includes the site-wide browser theme color and
+header-logo fitting script, plus the homepage script. To install or update it,
+replace the entire script containing "var LOGO =" through its closing
+</script> with the complete JAVASCRIPT block below, including its script tags.
+Do not replace other scripts or paste this block inside another script. If the
+editor accepts JavaScript only and supplies the script tags itself, replace
+only that script's contents and omit the outer tags below. Install it once.
+
+The homepage part waits for the page to load and does nothing on pages without
+a turbine-home block. If SwimTopia blocks scripts, links and the group selector
+still work; the code can be selected manually, and the wave animation and
+tap-to-copy are unavailable.
 
 ==================== LOGO ====================
 <div class="turbine-home">
@@ -174,9 +182,188 @@ and the wave animation and tap-to-copy are unavailable.
 ==================== JAVASCRIPT (SITE-WIDE) ====================
 <script>
 (function () {
+  var LOGO = 'img[alt="Turbine Swim Club Logo"], img[src*="turbine-swim-club-wordmark"]';
+  var SIGN_IN = 'a[href*="/login"]';
+  var GAP = 8;    // breathing room in px between logo and button
+  var MIN = 100;  // never shrink the logo narrower than this
+  var EDGE = 8;   // smallest space to leave at the left of the screen
+  var BURGER = ''; // optional: exact selector for the hamburger button
+  var floor = EDGE; // leftmost position the logo may reach
+  var changed = []; // left margins/padding we overrode, so they can be restored
+
+  var themeColors = document.querySelectorAll('meta[name="theme-color" i]');
+  if (!themeColors.length) {
+    var themeColor = document.createElement('meta');
+    themeColor.name = 'theme-color';
+    document.head.appendChild(themeColor);
+    themeColors = [themeColor];
+  }
+  [].forEach.call(themeColors, function (meta) { meta.content = '#0b2a4a'; });
+
+  var css = document.createElement('style');
+  css.textContent =
+    'img.tsc-fit{width:var(--tsc-w)!important;min-width:0!important;' +
+    'height:auto!important;object-fit:contain;margin-top:var(--tsc-push,0px)!important}' +
+    'img.tsc-shift{position:relative!important;left:var(--tsc-x)!important}';
+  document.head.appendChild(css);
+
+  function visible(el) {
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+  }
+
+  function hit(logo, buttons) {
+    var a = logo.getBoundingClientRect();
+    return buttons.filter(function (btn) {
+      var b = btn.getBoundingClientRect();
+      return a.left < b.right + GAP && a.right > b.left - GAP &&
+             a.top < b.bottom + GAP && a.bottom > b.top - GAP;
+    })[0];
+  }
+
+  function restore() {
+    changed.splice(0).reverse().forEach(function (c) {
+      if (c.value) c.el.style.setProperty(c.prop, c.value, c.priority);
+      else c.el.style.removeProperty(c.prop);
+    });
+  }
+
+  // Right edge of the hamburger: a small control at the far left, level with the logo
+  function leftLimit(logo) {
+    var l = logo.getBoundingClientRect();
+    var found = document.querySelectorAll(BURGER ||
+      'a, button, i, em, span, [role="button"], [class*="menu"], [class*="toggle"]');
+    return [].reduce.call(found, function (limit, el) {
+      if (el.contains(logo) || !visible(el)) return limit;
+      var r = el.getBoundingClientRect();
+      var isBurger = r.width <= 80 && r.height <= 80 && r.left >= 0 &&
+        r.left < window.innerWidth * 0.2 && r.top < l.bottom && r.bottom > l.top;
+      return isBurger ? Math.max(limit, r.right + GAP) : limit;
+    }, EDGE);
+  }
+
+  // Step 1: use up the empty space on the left before touching the logo size
+  function slideLeft(logo, buttons) {
+    var height = logo.getBoundingClientRect().height;
+    var el = logo;
+
+    // The logo and its own wrappers only, never page-level containers
+    while (el && el !== document.body &&
+           el.getBoundingClientRect().height <= height + 60 &&
+           !buttons.some(function (b) { return el.contains(b); })) {
+      ['margin-left', 'padding-left'].forEach(function (prop) {
+        var size = parseFloat(getComputedStyle(el).getPropertyValue(prop)) || 0;
+        if (size <= 0 || !hit(logo, buttons)) return;
+        changed.push({ el: el, prop: prop, value: el.style.getPropertyValue(prop),
+                       priority: el.style.getPropertyPriority(prop) });
+        while (size > 0 && hit(logo, buttons) &&
+               logo.getBoundingClientRect().left - 4 >= floor) {
+          size = Math.max(0, size - 4);
+          el.style.setProperty(prop, size + 'px', 'important');
+        }
+      });
+      el = el.parentElement;
+    }
+  }
+
+  function fit() {
+    restore();
+    var buttons = [].filter.call(document.querySelectorAll(SIGN_IN), visible);
+
+    [].forEach.call(document.querySelectorAll(LOGO), function (logo) {
+      // Reset first, so the logo grows back when there is room again
+      logo.classList.remove('tsc-fit', 'tsc-shift');
+      logo.style.removeProperty('--tsc-x');
+      logo.style.removeProperty('--tsc-w');
+      logo.style.removeProperty('--tsc-push');
+
+      if (!buttons.length || !visible(logo) || !hit(logo, buttons)) return;
+
+      floor = leftLimit(logo);
+      slideLeft(logo, buttons);
+      if (!hit(logo, buttons)) return;
+
+      // Step 2: keep sliding left while there is space (covers centered logos),
+      // and only shrink once there is none
+      var width = logo.getBoundingClientRect().width;
+      var x = Math.max(0, Math.ceil(floor - logo.getBoundingClientRect().left));
+      logo.style.setProperty('--tsc-w', width + 'px');
+      if (x) { // already under the hamburger, so move it clear
+        logo.classList.add('tsc-shift');
+        logo.style.setProperty('--tsc-x', x + 'px');
+      }
+
+      while (hit(logo, buttons)) {
+        if (logo.getBoundingClientRect().left - 4 >= floor) {
+          x -= 4;
+          logo.classList.add('tsc-shift');
+          logo.style.setProperty('--tsc-x', x + 'px');
+        } else if (width > MIN) {
+          width = Math.max(MIN, width - 4);
+          logo.classList.add('tsc-fit');
+          logo.style.setProperty('--tsc-w', width + 'px');
+        } else break;
+      }
+
+      // Still touching at minimum size: nudge the logo below the button
+      var btn = hit(logo, buttons);
+      if (btn) {
+        var push = btn.getBoundingClientRect().bottom + GAP - logo.getBoundingClientRect().top;
+        logo.style.setProperty('--tsc-push', Math.ceil(push) + 'px');
+      }
+    });
+  }
+
+  var frame = null;
+  function schedule() {
+    if (frame !== null) return;
+    frame = requestAnimationFrame(function () { frame = null; fit(); });
+  }
+
+  function start() {
+    schedule();
+    // Catches a sign-in button or logo added after the page loads
+    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+
+    document.addEventListener('th-fit-homepage-logo', function () {
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+      fit();
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+  window.addEventListener('load', schedule);
+  window.addEventListener('resize', schedule);
+})();
+
+(function () {
   function initialize() {
     var container = document.querySelector('#wrapper #container');
     if (!container || !container.querySelector('.turbine-home')) return;
+
+    var wrapper = document.querySelector('#wrapper');
+    var brand = container.querySelector('#snippet_collection_899510 .th-brand');
+    if (wrapper && brand) {
+      var header = wrapper.querySelector(':scope > #header');
+      function updateHeader() {
+        var show = brand.getBoundingClientRect().bottom <= 0;
+        if (show && header && !wrapper.classList.contains('th-header-visible')) {
+          // Measure the logo at its final position before starting the slide.
+          wrapper.classList.add('th-header-preparing', 'th-header-measuring');
+          document.dispatchEvent(new Event('th-fit-homepage-logo'));
+          wrapper.classList.remove('th-header-measuring');
+          header.getBoundingClientRect();
+          wrapper.classList.remove('th-header-preparing');
+        }
+        wrapper.classList.toggle('th-header-visible', show);
+      }
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      document.addEventListener('scroll', updateHeader, { capture: true, passive: true });
+      window.addEventListener('resize', updateHeader);
+      updateHeader();
+    }
 
     var copy = container.querySelector('.turbine-home .th-copy');
     if (copy) {

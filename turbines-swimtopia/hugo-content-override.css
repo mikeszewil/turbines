@@ -9,7 +9,7 @@
 html, body {
   margin: 0;
   min-width: 0;
-  /* background: #f7f5ef; */
+  background: #0b2a4a;
   color: #17334b;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -20,6 +20,7 @@ html, body {
   margin: 0;
   box-shadow: none;
   position: relative;
+  isolation: isolate;
 }
 
 #wrapper::before {
@@ -522,16 +523,56 @@ html, body {
 }
 
 /* Homepage-only additions; keep existing SwimTopia theme CSS above this. */
+#wrapper:has(#content > #snippet_collection_899510)::before {
+  background: #0b2a4a;
+}
 /* Limit this navigation experiment to the New Homepage's snippet collection. */
-#wrapper:has(#content > #snippet_collection_899510) > #header,
-#wrapper:has(#content > #snippet_collection_899510) > #navigation {
-  display: none;
+#wrapper:has(#content > #snippet_collection_899510) > #header {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 70px;
+  z-index: 91;
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform 240ms ease, visibility 0s linear 240ms;
+}
+#wrapper.th-header-visible:has(#content > #snippet_collection_899510) > #header {
+  transform: translateY(0);
+  visibility: visible;
+  transition-delay: 0s;
+}
+#wrapper.th-header-measuring:has(#content > #snippet_collection_899510) > #header {
+  transform: translateY(0);
+  visibility: visible;
+  opacity: 0;
+}
+#wrapper.th-header-preparing:has(#content > #snippet_collection_899510) > #header {
+  transition: none;
+}
+@keyframes th-sign-in-slide {
+  from { transform: translateY(calc(-50% - var(--mobile-header-height))); }
+  to { transform: translateY(-50%); }
 }
 @media (min-width: 1024px) {
   #wrapper:has(#content > #snippet_collection_899510) > #container { padding-top: 24px; }
+  #wrapper:has(#content > #snippet_collection_899510) > #navigation { display: block; position: sticky; top: 0; z-index: 90; transition: top 240ms ease; }
+  #wrapper:has(#content > #snippet_collection_899510) > .st-system-menu { top: 40px; }
+  #wrapper:has(#content > #snippet_collection_899510) > #header { height: 86px; }
+  #wrapper.th-header-visible:has(#content > #snippet_collection_899510) > #navigation { top: 86px; }
+  #wrapper.th-header-visible:has(#content > #snippet_collection_899510) > .st-system-menu { position: fixed; top: 0; }
 }
 @media (max-width: 1023px) {
   #wrapper:has(#content > #snippet_collection_899510) > #container { padding-top: 32px; }
+  #wrapper:has(#content > #snippet_collection_899510) > #navigation { display: none; }
+  #wrapper:has(#content > #snippet_collection_899510) > #header { display: flex; }
+  #wrapper:is(.th-header-visible, .th-header-measuring):has(#content > #snippet_collection_899510) > #mobile-nav-trigger,
+  #wrapper:is(.th-header-visible, .th-header-measuring):has(#content > #snippet_collection_899510) > #mobile-admin-trigger,
+  #wrapper:is(.th-header-visible, .th-header-measuring):has(#content > #snippet_collection_899510) #mobile-admin-login { position: fixed; }
+  #wrapper:has(#content > #snippet_collection_899510) #mobile-admin-login::before { opacity: 0; }
+  #wrapper.th-header-visible:has(#content > #snippet_collection_899510) #mobile-admin-login::before { opacity: 1; }
+  #wrapper.th-header-visible:has(#content > #snippet_collection_899510) #mobile-admin-login { animation: th-sign-in-slide 240ms ease both; }
 }
 @media (max-width: 600px) {
   #wrapper:has(#content > #snippet_collection_899510) #content .th-brand { padding-right: 8px; }
@@ -838,4 +879,7 @@ html, body {
 }
 @media (prefers-reduced-motion: reduce) {
   #wrapper #container:has(.turbine-home) #content .th-rotor { animation: none; }
+  #wrapper:has(#content > #snippet_collection_899510) > #header,
+  #wrapper:has(#content > #snippet_collection_899510) > #navigation { transition: none; }
+  #wrapper.th-header-visible:has(#content > #snippet_collection_899510) #mobile-admin-login { animation: none; }
 }
