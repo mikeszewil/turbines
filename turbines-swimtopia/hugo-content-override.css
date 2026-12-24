@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Turbine Bakbak";
-  src: url("../static/fonts/BakbakOne-Regular.ttf") format("truetype");
+  src: url("https://turbineswimclub.com/fonts/BakbakOne-Regular.ttf") format("truetype");
   font-display: swap;
 }
 :root {
@@ -18,13 +18,24 @@ html, body {
   width: 100%;
   max-width: none;
   margin: 0;
+  box-shadow: none;
+  position: relative;
+}
+
+#wrapper::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   background: radial-gradient(
     ellipse farthest-corner at 100% 100%,
     rgb(207, 220, 231) 20%,
     #f7f5ef 80%
   );
-  background-attachment: fixed;
-  box-shadow: none;
+  pointer-events: none;
+  z-index: -1;
 }
 
 #wrapper #header {
@@ -40,7 +51,6 @@ html, body {
 
 #wrapper #header .hgroup .logo {
   display: block;
-  height: 50px;
   float: unset;
   margin-right: auto;
 }
@@ -53,6 +63,9 @@ html, body {
 }
 
 @media screen and (max-width: 1023px) {
+    #wrapper #header {
+      position: relative;
+    }
     #wrapper #header .hgroup {
         display: flex;
         justify-content: center; /* horizontal */
@@ -64,9 +77,18 @@ html, body {
     }
     #wrapper #header .hgroup .logo img {
       width: 100%;
+      height: 40px;
     }
     #wrapper #header .hgroup h2 {
       display: none;
+    }
+    #wrapper #header a[href*="/login"] {
+      position: absolute !important;
+      top: 50% !important;
+      right: 8px !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      transform: translateY(-50%);
     }
 }
 
@@ -96,7 +118,7 @@ html, body {
   background-image: var(--menu-gradient);
   background-repeat: no-repeat;
   background-size: 100vw 100%;
-  background-attachment: fixed;
+  background-attachment: scroll;
 }
 #wrapper #main_navigation, #wrapper .st-system-menu {
   box-sizing: border-box;
@@ -108,6 +130,11 @@ html, body {
 #wrapper .st-system-menu {
   right: max(88px, calc(50% - 432px));
   background: #081f37;
+  color: #fff;
+}
+
+#wrapper .st-system-menu a, #wrapper .st-system-menu a:visited {
+  color: #fff;
 }
 
 #wrapper #navigation {
@@ -139,7 +166,7 @@ html, body {
   border-top: 5px solid currentColor;
   vertical-align: middle;
 }
-#wrapper #navigation #main_navigation > li > ul { 
+#wrapper #navigation #main_navigation > li > ul {
   font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
   text-transform: uppercase;
   color: #fff;
@@ -152,7 +179,7 @@ html, body {
   background-repeat: no-repeat;
   background-size: 100vw 100%;
   background-position: 0 0;
-  background-attachment: fixed;
+  background-attachment: scroll;
  }
  
 #wrapper #navigation #main_navigation > li > ul > li > a,
@@ -191,7 +218,7 @@ html, body {
     width: calc(100% + 2px);
     background-image: linear-gradient(rgba(0, 0, 0, .28), rgba(0, 0, 0, .28)), var(--menu-gradient);
     background-size: 100% 100%, 100vw 100%;
-    background-attachment: scroll, fixed;
+    background-attachment: scroll, scroll;
   }
   #wrapper #navigation #main_navigation > li.active.root:has(> ul.sub-pages > li.active):hover > ul.sub-pages,
   #wrapper #navigation #main_navigation > li.active.root:has(> ul.sub-pages > li.active):focus-within > ul.sub-pages { display: block !important; }
@@ -210,8 +237,8 @@ html, body {
   font-size: 2rem;
   text-transform: uppercase;
 }
-#wrapper #content p { color: #344b5c; line-height: 1.7; }
-#wrapper #content a:not(.tabs.subnav a) { color: #075b99; }
+#wrapper #content p { color: #344b5c; line-height: 1.7; font-size: 0.9rem; }
+/* #wrapper #content a:not(.tabs.subnav a) { color: #075b99; } */
 #wrapper #content a:not(.tabs.subnav a):hover { color: #003e6c; }
 #wrapper #content .tabs.subnav { color: initial; }
 
@@ -428,6 +455,22 @@ html, body {
     font-family: "Turbine Bakbak", sans-serif;
     text-transform: uppercase;
 }
+
+/* Swimmer names in meet entries */
+#wrapper #content .sub_section_head ~ div h3 {
+    font-size: 1.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #0b2a4a;
+}
+
+/* Meet name heading */
+#wrapper #content h1.heading {
+    text-transform: uppercase;
+    font-size: 2.25rem;
+}
+
+#wrapper #content { box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: 0; color: #17334b; }
 
 #wrapper #container .snippet.narrow {
     background-color: #fff;
