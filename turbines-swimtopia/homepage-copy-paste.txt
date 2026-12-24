@@ -12,6 +12,9 @@ It appears only when registration is active.
 Additional ordinary Text Area snippets are styled as cards with rotating theme
 colors. Image snippets are centered and sized to the homepage content width.
 
+The navigation-hiding experiment is limited to the current New Homepage's
+snippet collection (899510). If that page is recreated, update the CSS ID.
+
 The Practice Schedule is a static copy from the Parent Info page. It does not
 update automatically; edit its season, dates and times when the source changes.
 
