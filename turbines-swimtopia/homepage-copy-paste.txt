@@ -196,7 +196,10 @@ tap-to-copy are unavailable.
   <div id="turbine-updates" class="th-events-anchor" aria-hidden="true"></div>
 </div>
 
-==================== JAVASCRIPT (SITE-WIDE) ====================
+==================== SITE HEADER INJECTIONS ====================
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bakbak+One&display=swap" rel="stylesheet">
 <script>
 (function () {
   var LOGO = '#wrapper #header .logo img, img[alt="Turbine Swim Club Logo"], img[src*="turbine-swim-club-wordmark"]';

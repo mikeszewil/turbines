@@ -1,8 +1,3 @@
-@font-face {
-  font-family: "Turbine Bakbak";
-  src: url("https://turbineswimclub.com/fonts/BakbakOne-Regular.ttf") format("truetype");
-  font-display: swap;
-}
 :root {
   --menu-gradient: linear-gradient(90deg, rgb(32, 123, 32) 0%, #3c3 100%);
 }
@@ -102,7 +97,7 @@ html, body {
   display: none;
   margin: 0;
   color: #fff;
-  font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
+  font-family: "Bakbak One", "Helvetica Neue", sans-serif;
   font-size: 1.5rem;
   line-height: 1.2;
   text-transform: uppercase;
@@ -156,7 +151,7 @@ html, body {
 #wrapper #navigation #main_navigation > li.active > a,
 #wrapper .st-system-menu > li > a {
   color: #fff;
-  font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
+  font-family: "Bakbak One", "Helvetica Neue", sans-serif;
   text-transform: uppercase;
 }
 #wrapper #navigation #main_navigation > li.active { background: transparent; }
@@ -173,7 +168,7 @@ html, body {
   vertical-align: middle;
 }
 #wrapper #navigation #main_navigation > li > ul {
-  font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
+  font-family: "Bakbak One", "Helvetica Neue", sans-serif;
   text-transform: uppercase;
   color: #fff;
   min-width: 160px;
@@ -232,7 +227,7 @@ html, body {
 #wrapper #content h1, #wrapper #content h2, #wrapper #content h3,
 #wrapper #content legend {
   color: #0b2a4a;
-  font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
+  font-family: "Bakbak One", "Helvetica Neue", sans-serif;
   line-height: 1.2;
 }
 #wrapper #content h3.registration_header {
@@ -251,7 +246,7 @@ html, body {
 #wrapper #container .snippet_collection .snippet { background: transparent; }
 #wrapper #container .snippet_collection .snippet .snippet_top h2 {
   color: #0b2a4a;
-  font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
+  font-family: "Bakbak One", "Helvetica Neue", sans-serif;
   font-size: 1.5rem;
   font-weight: 400;
   line-height: 1.2;
@@ -300,7 +295,7 @@ html, body {
 #wrapper #container #personal_content .personal-area .section .section-header h2,
 #wrapper #container #personal_content .personal-area > .section:not(.half-width) > h2 {
   color: #0b2a4a;
-  font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
+  font-family: "Bakbak One", "Helvetica Neue", sans-serif;
   font-size: 1.25rem;
   font-weight: 400;
   line-height: 1.2;
@@ -314,7 +309,7 @@ html, body {
   font-weight: 400;
   text-align: left;
   vertical-align: middle;
-  font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
+  font-family: "Bakbak One", "Helvetica Neue", sans-serif;
   text-transform: uppercase;
 }
 #wrapper #container #personal_content #swim_results table.stylized thead th.tablesorter-header {
@@ -475,7 +470,7 @@ html, body {
   #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li > ul.sub-pages > li > a,
   #wrapper .sm-menu div#sm-navigation ul#sm-main_navigation > li.active > ul.sub-pages > li > a {
     color: #fff;
-    font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
+    font-family: "Bakbak One", "Helvetica Neue", sans-serif;
     font-weight: 400;
     text-shadow: 0 1px 2px #000;
     text-transform: uppercase;
@@ -506,7 +501,7 @@ html, body {
 #wrapper #container #sidebar h2, #wrapper #container #sidebar h3, #wrapper #container #sidebar h4, #wrapper #container #sidebar h5
  {
     color: #000;
-    font-family: "Turbine Bakbak", sans-serif;
+    font-family: "Bakbak One", sans-serif;
     text-transform: uppercase;
 }
 
@@ -693,7 +688,7 @@ html, body {
   float: none;
   margin: 0;
   color: #fff;
-  font: 400 1.5rem/1.2 "Turbine Bakbak", "Helvetica Neue", sans-serif;
+  font: 400 1.5rem/1.2 "Bakbak One", "Helvetica Neue", sans-serif;
   overflow-wrap: anywhere;
   text-align: center;
   text-transform: uppercase;
@@ -994,7 +989,7 @@ html, body {
   float: none;
   margin: 0;
   color: #fff;
-  font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
+  font-family: "Bakbak One", "Helvetica Neue", sans-serif;
   font-size: 1.6rem;
   font-weight: 400;
   line-height: 1.2;
@@ -1048,7 +1043,7 @@ html, body {
 #wrapper #container:has(.turbine-home) #content .turbine-home h1, #wrapper #container:has(.turbine-home) #content .turbine-home h2 {
   margin: 0;
   color: #fff;
-  font-family: "Turbine Bakbak", "Helvetica Neue", sans-serif;
+  font-family: "Bakbak One", "Helvetica Neue", sans-serif;
   font-weight: 400;
   line-height: 1.2;
   text-transform: uppercase;
@@ -1095,7 +1090,7 @@ html, body {
 #wrapper #container:has(.turbine-home) #content .th-groups h2 { margin-bottom: 14px; font-size: 1.8rem; }
 #wrapper #container:has(.turbine-home) #content .th-group-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 #wrapper #container:has(.turbine-home) #content .th-group-picker input { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; opacity: 0; }
-#wrapper #container:has(.turbine-home) #content .th-group-picker label { display: flex; align-items: center; justify-content: center; min-height: 48px; border-bottom: 4px solid #020916; color: rgba(255,255,255,.7); font-family: "Turbine Bakbak", sans-serif; font-size: 1.45rem; text-transform: uppercase; cursor: pointer; }
+#wrapper #container:has(.turbine-home) #content .th-group-picker label { display: flex; align-items: center; justify-content: center; min-height: 48px; border-bottom: 4px solid #020916; color: rgba(255,255,255,.7); font-family: "Bakbak One", sans-serif; font-size: 1.45rem; text-transform: uppercase; cursor: pointer; }
 #wrapper #container:has(.turbine-home) #content .th-group-picker input:checked + label { color: #fff; }
 #wrapper #container:has(.turbine-home) #content label[for="th-green"] { background: linear-gradient(90deg, #0c6300, #118e01 65%, #0c6a00); }
 #wrapper #container:has(.turbine-home) #content label[for="th-blue"] { background: linear-gradient(90deg, #00026b, #04069c 65%, #00027d); }
@@ -1110,7 +1105,7 @@ html, body {
 #wrapper #container:has(.turbine-home) #content .th-panel table { width: 100%; margin: 0; border-collapse: collapse; color: #fff; }
 #wrapper #container:has(.turbine-home) #content .th-panel th, #wrapper #container:has(.turbine-home) #content .th-panel td { padding: 12px 20px; border: 0; border-top: 1px solid rgba(255,255,255,.16); color: #fff; text-align: left; vertical-align: middle; }
 #wrapper #container:has(.turbine-home) #content .th-panel tr:first-child > * { border-top: 0; }
-#wrapper #container:has(.turbine-home) #content .th-panel th { width: 150px; padding: 12px; background: var(--th-label-bg); font-family: "Turbine Bakbak", sans-serif; font-size: 1.25rem; font-weight: 400; text-align: center; text-transform: uppercase; }
+#wrapper #container:has(.turbine-home) #content .th-panel th { width: 150px; padding: 12px; background: var(--th-label-bg); font-family: "Bakbak One", sans-serif; font-size: 1.25rem; font-weight: 400; text-align: center; text-transform: uppercase; }
 #wrapper #container:has(.turbine-home) #content .th-panel td { background: transparent; }
 #wrapper #container:has(.turbine-home) #content .th-schedule { margin-top: 44px; }
 #wrapper #container:has(.turbine-home) #content .th-schedule h2 { margin-bottom: 10px; font-size: 1.8rem; }
@@ -1120,7 +1115,7 @@ html, body {
 #wrapper #container:has(.turbine-home) #content .th-schedule th,
 #wrapper #container:has(.turbine-home) #content .th-schedule td { padding: 12px 4px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: #fff; text-align: center; vertical-align: middle; }
 #wrapper #container:has(.turbine-home) #content .th-schedule th,
-#wrapper #container:has(.turbine-home) #content .th-schedule td { font-family: "Turbine Bakbak", sans-serif; font-weight: 400; text-transform: uppercase; }
+#wrapper #container:has(.turbine-home) #content .th-schedule td { font-family: "Bakbak One", sans-serif; font-weight: 400; text-transform: uppercase; }
 #wrapper #container:has(.turbine-home) #content .th-schedule thead { background: #081f37; }
 #wrapper #container:has(.turbine-home) #content .th-schedule-green { background: linear-gradient(90deg, #0e7400, #14a601 65%, #0f7d00); }
 #wrapper #container:has(.turbine-home) #content .th-schedule-blue { background: linear-gradient(90deg, #00027e, #0508b8 65%, #000292); }
